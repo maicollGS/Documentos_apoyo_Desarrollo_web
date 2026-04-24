@@ -1,0 +1,786 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0C0C0C;--ink2:#444;--ink3:#888;
+  --surf:#fff;--surf2:#F8F7F5;--surf3:#F1EFE8;
+  --blue:#185FA5;--blue-bg:#E6F1FB;--blue-text:#0C447C;
+  --teal:#0F6E56;--teal-bg:#E1F5EE;--teal-text:#085041;
+  --amber:#854F0B;--amber-bg:#FAEEDA;--amber-text:#633806;
+  --coral:#993C1D;--coral-bg:#FAECE7;--coral-text:#712B13;
+  --purple:#534AB7;--purple-bg:#EEEDFE;--purple-text:#3C3489;
+  --green:#3B6D11;--green-bg:#EAF3DE;--green-text:#27500A;
+  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.18);
+}
+body{font-family:var(--font-sans,system-ui);color:var(--color-text-primary);line-height:1.6}
+
+.wrap{padding:1.5rem 0}
+
+/* HERO BANNER */
+.hero{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:2rem 1.75rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem}
+.hero-icon{width:56px;height:56px;border-radius:12px;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-icon svg{width:28px;height:28px}
+.hero h1{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.hero p{font-size:14px;color:var(--color-text-secondary);line-height:1.5}
+.hero-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s}
+.chip:hover{opacity:.8}
+.chip-blue{background:var(--blue-bg);color:var(--blue-text)}
+.chip-teal{background:var(--teal-bg);color:var(--teal-text)}
+.chip-amber{background:var(--amber-bg);color:var(--amber-text)}
+.chip-coral{background:var(--coral-bg);color:var(--coral-text)}
+.chip-purple{background:var(--purple-bg);color:var(--purple-text)}
+
+/* CHAPTER NAV */
+.chap-nav{display:flex;gap:0;margin-bottom:1.5rem;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+.chap-btn{flex:1;padding:10px 8px;font-size:12px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--color-text-secondary);border-right:0.5px solid var(--color-border-tertiary);transition:all .15s;text-align:center;line-height:1.3}
+.chap-btn:last-child{border-right:none}
+.chap-btn.active{background:var(--blue-bg);color:var(--blue-text)}
+.chap-btn:hover:not(.active){background:var(--color-background-secondary)}
+
+/* CHAPTER */
+.chapter{display:none}
+.chapter.active{display:block}
+
+/* SECTION TITLE */
+.sec-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+.badge-count{font-size:11px;background:var(--blue-bg);color:var(--blue-text);padding:2px 8px;border-radius:20px;font-weight:500}
+
+/* CONCEPT BOX */
+.concept{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.concept-label{font-size:11px;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.concept p{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.concept p+p{margin-top:.5rem}
+.highlight{background:var(--amber-bg);color:var(--amber-text);padding:1px 5px;border-radius:4px;font-family:var(--font-mono,monospace);font-size:13px}
+
+/* TAG ANATOMY */
+.anatomy{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.anatomy-code{font-family:var(--font-mono,monospace);font-size:15px;line-height:2.2;display:flex;flex-wrap:wrap;align-items:center;gap:2px;justify-content:center;padding:.5rem 0}
+.a-open{color:var(--blue);font-weight:500}
+.a-tag{color:var(--blue-text);font-weight:500}
+.a-attr{color:var(--amber);font-weight:500}
+.a-eq{color:var(--color-text-tertiary)}
+.a-val{color:var(--green);font-weight:500}
+.a-content{color:var(--color-text-primary)}
+.a-close{color:var(--coral);font-weight:500}
+.anatomy-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:.75rem}
+.a-label{padding:.6rem .75rem;border-radius:var(--border-radius-md);text-align:center}
+.a-label .name{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.a-label .val2{font-family:var(--font-mono,monospace);font-size:12px;margin-top:2px}
+
+/* CODE DISPLAY */
+.code-wrap{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1rem}
+.code-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.code-lang{font-size:11px;font-weight:500;color:var(--blue-text);letter-spacing:.05em;text-transform:uppercase}
+.copy-btn2{font-size:10px;padding:3px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:none;color:var(--color-text-secondary);cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.copy-btn2:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+pre{padding:1rem 1.25rem;font-family:var(--font-mono,monospace);font-size:13px;line-height:1.8;overflow-x:auto;white-space:pre;color:var(--color-text-primary)}
+.t{color:#185FA5}.a2{color:#854F0B}.v{color:#3B6D11}.cm{color:var(--color-text-tertiary);font-style:italic}.str{color:#993C1D}.kw{color:#534AB7}
+
+/* TAG EXPLORER GRID */
+.tag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:1rem}
+.tag-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem;cursor:pointer;transition:all .15s}
+.tag-card:hover{border-color:var(--color-border-info);background:var(--blue-bg)}
+.tag-card:hover .tc{color:var(--blue-text)}
+.tag-card.selected{border:1.5px solid var(--blue);background:var(--blue-bg)}
+.tc{font-family:var(--font-mono,monospace);font-size:13px;color:var(--blue);font-weight:500;margin-bottom:3px}
+.td{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+
+/* TAG DETAIL PANEL */
+.tag-panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.tag-panel-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tag-panel-name{font-family:var(--font-mono,monospace);font-size:18px;font-weight:500;color:var(--blue-text)}
+.tag-panel-desc{font-size:14px;color:var(--color-text-secondary);margin-bottom:.75rem;line-height:1.6}
+.preview-frame{background:#fff;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:1rem;font-family:Georgia,serif;color:#111;font-size:14px;line-height:1.6;min-height:40px}
+.preview-frame h1{font-size:1.6rem;margin:.2rem 0}.preview-frame h2{font-size:1.2rem;margin:.2rem 0}
+.preview-frame h3{font-size:1rem;margin:.2rem 0}.preview-frame p{margin:.3rem 0}
+.preview-frame ul,.preview-frame ol{padding-left:1.5rem;margin:.3rem 0}
+.preview-frame blockquote{border-left:3px solid #aaa;padding-left:1rem;color:#666;font-style:italic;margin:.5rem 0}
+.preview-frame table{border-collapse:collapse;font-size:13px}
+.preview-frame th,.preview-frame td{border:1px solid #ddd;padding:4px 8px}
+.preview-frame th{background:#f5f5f5}
+.tips{margin-top:.75rem;display:flex;gap:6px;flex-wrap:wrap}
+.tip{font-size:12px;padding:4px 10px;border-radius:var(--border-radius-md)}
+.tip-blue{background:var(--blue-bg);color:var(--blue-text)}
+.tip-amber{background:var(--amber-bg);color:var(--amber-text)}
+.tip-green{background:var(--green-bg);color:var(--green-text)}
+.tip-coral{background:var(--coral-bg);color:var(--coral-text)}
+
+/* LIVE EDITOR */
+.editor-wrap{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1rem}
+.editor-top{display:grid;grid-template-columns:1fr 1fr}
+.editor-pane{display:flex;flex-direction:column}
+.pane-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-tertiary);letter-spacing:.05em;text-transform:uppercase}
+.editor-pane textarea{min-height:280px;font-family:var(--font-mono,monospace);font-size:12px;line-height:1.7;padding:1rem;border:none;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;resize:vertical;border-right:0.5px solid var(--color-border-tertiary)}
+.preview-pane{background:#fff;padding:1rem;font-family:Georgia,serif;color:#111;font-size:14px;line-height:1.6;overflow:auto;min-height:280px}
+.preview-pane h1{font-size:1.6rem;margin:.25rem 0}.preview-pane h2{font-size:1.2rem;margin:.25rem 0}
+.preview-pane p{margin:.4rem 0}.preview-pane ul,.preview-pane ol{padding-left:1.5rem;margin:.4rem 0}
+.preview-pane a{color:#185FA5}.preview-pane strong{font-weight:700}.preview-pane em{font-style:italic}
+.editor-toolbar{display:flex;gap:6px;padding:8px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.insert-btn{font-size:11px;padding:4px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:none;color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-mono,monospace);transition:all .15s}
+.insert-btn:hover{background:var(--blue-bg);color:var(--blue-text);border-color:var(--blue)}
+
+/* QUIZ */
+.quiz-q{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.qopt{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem;cursor:pointer;font-size:14px;color:var(--color-text-primary);text-align:left;transition:all .15s;width:100%}
+.qopt:hover:not(:disabled){background:var(--blue-bg);color:var(--blue-text);border-color:var(--blue)}
+.qopt.correct{background:var(--teal-bg);color:var(--teal-text);border-color:var(--teal)}
+.qopt.wrong{background:var(--coral-bg);color:var(--coral-text);border-color:var(--coral)}
+.quiz-fb{font-size:14px;padding:.75rem 1rem;border-radius:var(--border-radius-md);margin-top:.5rem;display:none;line-height:1.5}
+.quiz-fb.show{display:block}
+.quiz-progress{display:flex;gap:5px;margin-bottom:1.25rem}
+.qp-dot{width:28px;height:4px;border-radius:2px;background:var(--color-border-secondary);transition:background .2s}
+.qp-dot.done{background:var(--teal)}
+.qp-dot.active{background:var(--blue)}
+.quiz-score{text-align:center;padding:2rem 1rem}
+.score-num{font-size:48px;font-weight:500;color:var(--blue-text)}
+.score-label{font-size:14px;color:var(--color-text-secondary);margin-top:4px}
+.score-msg{font-size:15px;color:var(--color-text-primary);margin-top:1rem;line-height:1.6}
+
+/* FLOW DIAGRAM */
+.flow{display:flex;align-items:center;gap:0;margin:1rem 0;overflow-x:auto}
+.flow-node{flex-shrink:0;text-align:center}
+.flow-box{padding:.6rem 1rem;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;white-space:nowrap}
+.flow-arrow{color:var(--color-text-tertiary);font-size:18px;padding:0 6px;flex-shrink:0}
+.flow-label{font-size:11px;color:var(--color-text-tertiary);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+
+/* NEXT BTN */
+.next-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);background:none;color:var(--color-text-info);font-size:14px;cursor:pointer;margin-top:1rem;transition:all .15s}
+.next-btn:hover{background:var(--color-background-info)}
+</style>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5"><path d="M4 4l4 8-4 8h16l-4-8 4-8H4z"/></svg>
+  </div>
+  <div>
+    <h1>HTML — Lenguaje de la Web</h1>
+    <p>Todo lo que ves en internet está construido con HTML. Aprende a dominar la estructura que hace posible la web.</p>
+    <div class="hero-chips">
+      <button class="chip chip-blue" onclick="goChap(0)">Fundamentos</button>
+      <button class="chip chip-teal" onclick="goChap(1)">Etiquetas</button>
+      <button class="chip chip-amber" onclick="goChap(2)">Documento</button>
+      <button class="chip chip-coral" onclick="goChap(3)">Editor en vivo</button>
+      <button class="chip chip-purple" onclick="goChap(4)">Quiz</button>
+    </div>
+  </div>
+</div>
+
+<div class="chap-nav">
+  <button class="chap-btn active" onclick="goChap(0)">1 · Fundamentos</button>
+  <button class="chap-btn" onclick="goChap(1)">2 · Etiquetas</button>
+  <button class="chap-btn" onclick="goChap(2)">3 · Documento</button>
+  <button class="chap-btn" onclick="goChap(3)">4 · Editor</button>
+  <button class="chap-btn" onclick="goChap(4)">5 · Quiz</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CAPÍTULO 1 — FUNDAMENTOS
+════════════════════════════════════════════════ -->
+<div class="chapter active" id="chap0">
+
+  <div class="sec-title">¿Qué es HTML?</div>
+
+  <div class="concept">
+    <div class="concept-label">Definición</div>
+    <p><strong>HTML</strong> (HyperText Markup Language) es el lenguaje de <em>estructura</em> de la web. No es programación — es <em>marcado</em>: le dice al navegador qué es cada pieza de contenido.</p>
+    <p>Cuando abres cualquier página web, el navegador descarga un archivo <span class="highlight">.html</span>, lo interpreta y convierte las etiquetas en lo visual que ves en pantalla.</p>
+  </div>
+
+  <div class="sec-title">HTML + CSS + JS — el trío de la web</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1rem">
+    <div style="background:var(--blue-bg);border-radius:var(--border-radius-lg);padding:1.1rem">
+      <div style="font-size:24px;font-weight:500;color:var(--blue-text);font-family:var(--font-mono,monospace);margin-bottom:6px">&lt;/&gt;</div>
+      <div style="font-size:13px;font-weight:500;color:var(--blue-text);margin-bottom:4px">HTML</div>
+      <div style="font-size:12px;color:var(--blue-text);opacity:.8">La estructura. Los huesos. Define QUÉ es cada cosa.</div>
+    </div>
+    <div style="background:var(--teal-bg);border-radius:var(--border-radius-lg);padding:1.1rem">
+      <div style="font-size:24px;font-weight:500;color:var(--teal-text);font-family:var(--font-mono,monospace);margin-bottom:6px">{}</div>
+      <div style="font-size:13px;font-weight:500;color:var(--teal-text);margin-bottom:4px">CSS</div>
+      <div style="font-size:12px;color:var(--teal-text);opacity:.8">Los estilos. La apariencia. Define CÓMO se ve.</div>
+    </div>
+    <div style="background:var(--amber-bg);border-radius:var(--border-radius-lg);padding:1.1rem">
+      <div style="font-size:24px;font-weight:500;color:var(--amber-text);font-family:var(--font-mono,monospace);margin-bottom:6px">f()</div>
+      <div style="font-size:13px;font-weight:500;color:var(--amber-text);margin-bottom:4px">JavaScript</div>
+      <div style="font-size:12px;color:var(--amber-text);opacity:.8">La lógica. La interactividad. Define QUÉ hace.</div>
+    </div>
+  </div>
+
+  <div class="sec-title">Anatomía de una etiqueta</div>
+  <div class="anatomy">
+    <div class="anatomy-code">
+      <span class="a-open">&lt;</span><span class="a-tag">a</span>&nbsp;<span class="a-attr">href</span><span class="a-eq">=</span><span class="a-val">"https://google.com"</span><span class="a-open">&gt;</span>&nbsp;<span class="a-content">Visitar Google</span>&nbsp;<span class="a-close">&lt;/a&gt;</span>
+    </div>
+    <div class="anatomy-labels">
+      <div class="a-label" style="background:var(--blue-bg)">
+        <div class="name" style="color:var(--blue-text)">Apertura</div>
+        <div class="val2" style="color:var(--blue-text)">&lt;a&gt;</div>
+      </div>
+      <div class="a-label" style="background:var(--amber-bg)">
+        <div class="name" style="color:var(--amber-text)">Atributo</div>
+        <div class="val2" style="color:var(--amber-text)">href="..."</div>
+      </div>
+      <div class="a-label" style="background:var(--color-background-secondary)">
+        <div class="name" style="color:var(--color-text-secondary)">Contenido</div>
+        <div class="val2" style="color:var(--color-text-primary)">Visitar Google</div>
+      </div>
+      <div class="a-label" style="background:var(--coral-bg)">
+        <div class="name" style="color:var(--coral-text)">Cierre</div>
+        <div class="val2" style="color:var(--coral-text)">&lt;/a&gt;</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">Cómo fluye HTML en el navegador</div>
+  <div class="flow">
+    <div class="flow-node">
+      <div class="flow-box" style="background:var(--blue-bg);color:var(--blue-text)">Escribes HTML</div>
+      <div class="flow-label">archivo .html</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:var(--amber-bg);color:var(--amber-text)">Navegador lo lee</div>
+      <div class="flow-label">parsing</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:var(--purple-bg);color:var(--purple-text)">Construye el DOM</div>
+      <div class="flow-label">árbol de nodos</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:var(--teal-bg);color:var(--teal-text)">Renderiza visualmente</div>
+      <div class="flow-label">lo que ves</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-label">Reglas fundamentales</div>
+    <p>1. Las etiquetas se <strong>anidan</strong> — puedes poner etiquetas dentro de otras. Siempre cierra la más interna primero.</p>
+    <p>2. Las etiquetas <strong>vacías</strong> no tienen contenido ni cierre: <span class="highlight">&lt;img&gt;</span> <span class="highlight">&lt;br&gt;</span> <span class="highlight">&lt;input&gt;</span>.</p>
+    <p>3. Los atributos siempre van en la <strong>etiqueta de apertura</strong>, nunca en la de cierre.</p>
+    <p>4. HTML no distingue mayúsculas pero la convención es siempre <strong>minúsculas</strong>.</p>
+  </div>
+
+  <button class="next-btn" onclick="goChap(1)">Explorar todas las etiquetas →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CAPÍTULO 2 — ETIQUETAS
+════════════════════════════════════════════════ -->
+<div class="chapter" id="chap1">
+  <div class="sec-title">Explorador de etiquetas <span class="badge-count" id="tagCount">0 etiquetas</span></div>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem">Haz clic en cualquier etiqueta para ver su descripción, código y resultado en vivo.</p>
+
+  <div id="tagCatBtns" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem"></div>
+  <div class="tag-grid" id="tagGrid"></div>
+  <div class="tag-panel" id="tagPanel" style="display:none"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CAPÍTULO 3 — DOCUMENTO BASE
+════════════════════════════════════════════════ -->
+<div class="chapter" id="chap2">
+  <div class="sec-title">El esqueleto de toda página web</div>
+
+  <div class="concept">
+    <div class="concept-label">¿Por qué importa la estructura?</div>
+    <p>Sin la estructura correcta, el navegador puede mostrar la página, pero no la entiende correctamente para SEO, accesibilidad ni compatibilidad. Esta es la plantilla mínima que <em>todo</em> archivo HTML debe tener.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-lang">plantilla base</span>
+      <button class="copy-btn2" onclick="copyCode(this)">Copiar</button>
+    </div>
+    <pre><span class="cm">&lt;!-- 1. Declara que es HTML5 moderno --&gt;</span>
+<span class="t">&lt;!DOCTYPE html&gt;</span>
+
+<span class="cm">&lt;!-- 2. Raíz del documento, lang para accesibilidad y SEO --&gt;</span>
+<span class="t">&lt;html</span> <span class="a2">lang</span>=<span class="v">"es"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- 3. HEAD: metadatos, invisibles para el usuario --&gt;</span>
+  <span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a2">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>          <span class="cm">&lt;!-- soporte de ñ, tildes, etc. --&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a2">name</span>=<span class="v">"viewport"</span> <span class="a2">content</span>=<span class="v">"width=device-width, initial-scale=1"</span><span class="t">&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a2">name</span>=<span class="v">"description"</span> <span class="a2">content</span>=<span class="v">"Descripción para Google"</span><span class="t">&gt;</span>
+    <span class="t">&lt;title&gt;</span>Título en la pestaña del navegador<span class="t">&lt;/title&gt;</span>
+    <span class="t">&lt;link</span> <span class="a2">rel</span>=<span class="v">"stylesheet"</span> <span class="a2">href</span>=<span class="v">"styles.css"</span><span class="t">&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+
+  <span class="cm">&lt;!-- 4. BODY: todo lo que el usuario ve --&gt;</span>
+  <span class="t">&lt;body&gt;</span>
+
+    <span class="t">&lt;header&gt;</span>
+      <span class="t">&lt;h1&gt;</span>Título principal<span class="t">&lt;/h1&gt;</span>
+      <span class="t">&lt;nav&gt;</span><span class="cm">&lt;!-- menú de navegación --&gt;</span><span class="t">&lt;/nav&gt;</span>
+    <span class="t">&lt;/header&gt;</span>
+
+    <span class="t">&lt;main&gt;</span>
+      <span class="t">&lt;article&gt;</span>
+        <span class="t">&lt;h2&gt;</span>Sección principal<span class="t">&lt;/h2&gt;</span>
+        <span class="t">&lt;p&gt;</span>Contenido del artículo...<span class="t">&lt;/p&gt;</span>
+      <span class="t">&lt;/article&gt;</span>
+      <span class="t">&lt;aside&gt;</span><span class="cm">&lt;!-- contenido secundario --&gt;</span><span class="t">&lt;/aside&gt;</span>
+    <span class="t">&lt;/main&gt;</span>
+
+    <span class="t">&lt;footer&gt;</span>
+      <span class="t">&lt;p&gt;</span>&amp;copy; 2024 Mi Empresa<span class="t">&lt;/p&gt;</span>
+    <span class="t">&lt;/footer&gt;</span>
+
+    <span class="cm">&lt;!-- Scripts al final: no bloquean la carga visual --&gt;</span>
+    <span class="t">&lt;script</span> <span class="a2">src</span>=<span class="v">"app.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="sec-title">Etiquetas semánticas del body</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1rem">
+    <div style="background:var(--blue-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--blue-text);font-weight:500;margin-bottom:5px">&lt;header&gt;</div>
+      <div style="font-size:12px;color:var(--blue-text);opacity:.85">Encabezado del sitio o sección. Logo, nav, título.</div>
+    </div>
+    <div style="background:var(--teal-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--teal-text);font-weight:500;margin-bottom:5px">&lt;nav&gt;</div>
+      <div style="font-size:12px;color:var(--teal-text);opacity:.85">Menú de navegación principal del sitio.</div>
+    </div>
+    <div style="background:var(--purple-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--purple-text);font-weight:500;margin-bottom:5px">&lt;main&gt;</div>
+      <div style="font-size:12px;color:var(--purple-text);opacity:.85">Contenido principal. Solo uno por página.</div>
+    </div>
+    <div style="background:var(--amber-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--amber-text);font-weight:500;margin-bottom:5px">&lt;article&gt;</div>
+      <div style="font-size:12px;color:var(--amber-text);opacity:.85">Contenido independiente: blog, noticia, producto.</div>
+    </div>
+    <div style="background:var(--coral-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--coral-text);font-weight:500;margin-bottom:5px">&lt;section&gt;</div>
+      <div style="font-size:12px;color:var(--coral-text);opacity:.85">Agrupa contenido temático dentro de main.</div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.9rem;border:0.5px solid var(--color-border-tertiary)">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--color-text-primary);font-weight:500;margin-bottom:5px">&lt;aside&gt;</div>
+      <div style="font-size:12px;color:var(--color-text-secondary)">Contenido lateral: sidebar, anuncios, relacionados.</div>
+    </div>
+    <div style="background:var(--green-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--green-text);font-weight:500;margin-bottom:5px">&lt;footer&gt;</div>
+      <div style="font-size:12px;color:var(--green-text);opacity:.85">Pie de página. Créditos, links, contacto.</div>
+    </div>
+    <div style="background:var(--blue-bg);border-radius:var(--border-radius-md);padding:.9rem">
+      <div style="font-family:var(--font-mono,monospace);font-size:13px;color:var(--blue-text);font-weight:500;margin-bottom:5px">&lt;div&gt;</div>
+      <div style="font-size:12px;color:var(--blue-text);opacity:.85">Contenedor genérico sin semántica. Para CSS/JS.</div>
+    </div>
+  </div>
+
+  <div class="sec-title">Metadatos importantes del &lt;head&gt;</div>
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">head — metadatos completos</span><button class="copy-btn2" onclick="copyCode(this)">Copiar</button></div>
+    <pre><span class="t">&lt;head&gt;</span>
+  <span class="cm">&lt;!-- Codificación: siempre UTF-8 --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Responsivo en móviles --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">name</span>=<span class="v">"viewport"</span> <span class="a2">content</span>=<span class="v">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- SEO básico --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">name</span>=<span class="v">"description"</span> <span class="a2">content</span>=<span class="v">"Descripción en Google (max 155 chars)"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">name</span>=<span class="v">"author"</span>      <span class="a2">content</span>=<span class="v">"Tu nombre"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Open Graph: cómo se ve al compartir en redes --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">property</span>=<span class="v">"og:title"</span>       <span class="a2">content</span>=<span class="v">"Título para redes sociales"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">property</span>=<span class="v">"og:description"</span> <span class="a2">content</span>=<span class="v">"Descripción para redes"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a2">property</span>=<span class="v">"og:image"</span>       <span class="a2">content</span>=<span class="v">"https://miweb.com/imagen.jpg"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Favicon (ícono de la pestaña) --&gt;</span>
+  <span class="t">&lt;link</span> <span class="a2">rel</span>=<span class="v">"icon"</span> <span class="a2">href</span>=<span class="v">"favicon.ico"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Fuente de Google Fonts --&gt;</span>
+  <span class="t">&lt;link</span> <span class="a2">rel</span>=<span class="v">"preconnect"</span> <span class="a2">href</span>=<span class="v">"https://fonts.googleapis.com"</span><span class="t">&gt;</span>
+  <span class="t">&lt;link</span> <span class="a2">href</span>=<span class="v">"https://fonts.googleapis.com/css2?family=Inter&amp;display=swap"</span> <span class="a2">rel</span>=<span class="v">"stylesheet"</span><span class="t">&gt;</span>
+
+  <span class="cm">&lt;!-- Hoja de estilos CSS --&gt;</span>
+  <span class="t">&lt;link</span> <span class="a2">rel</span>=<span class="v">"stylesheet"</span> <span class="a2">href</span>=<span class="v">"styles.css"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;title&gt;</span>Mi Página — Título en la pestaña<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;/head&gt;</span></pre>
+  </div>
+  <button class="next-btn" onclick="goChap(3)">Practicar en el editor →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CAPÍTULO 4 — EDITOR
+════════════════════════════════════════════════ -->
+<div class="chapter" id="chap3">
+  <div class="sec-title">Editor HTML en vivo</div>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem">Escribe HTML en el editor izquierdo y el resultado aparece en tiempo real a la derecha. Usa los botones para insertar etiquetas rápidamente.</p>
+
+  <div class="editor-wrap">
+    <div class="editor-top">
+      <div class="editor-pane">
+        <div class="pane-header"><span>editor HTML</span></div>
+        <textarea id="liveEditor" oninput="liveUpdate()" spellcheck="false">&lt;h1&gt;Mi primera página web&lt;/h1&gt;
+
+&lt;p&gt;Hola, estoy aprendiendo &lt;strong&gt;HTML&lt;/strong&gt; desde cero.
+Esto es un párrafo con &lt;em&gt;texto en cursiva&lt;/em&gt; también.&lt;/p&gt;
+
+&lt;h2&gt;Lo que estoy aprendiendo&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;HTML&lt;/strong&gt; — estructura&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt; — estilos&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;JavaScript&lt;/strong&gt; — lógica&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Un enlace de ejemplo&lt;/h2&gt;
+&lt;p&gt;Visita &lt;a href="https://developer.mozilla.org"&gt;MDN Web Docs&lt;/a&gt;
+para aprender más sobre HTML.&lt;/p&gt;
+
+&lt;blockquote&gt;
+  "La web es para todos." — Tim Berners-Lee
+&lt;/blockquote&gt;</textarea>
+      </div>
+      <div class="preview-pane" id="livePreview"></div>
+    </div>
+    <div class="editor-toolbar">
+      <span style="font-size:11px;color:var(--color-text-tertiary);align-self:center;margin-right:4px;text-transform:uppercase;letter-spacing:.04em">Insertar:</span>
+      <button class="insert-btn" onclick="ins('&lt;h1&gt;&lt;/h1&gt;')">&lt;h1&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;h2&gt;&lt;/h2&gt;')">&lt;h2&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;p&gt;&lt;/p&gt;')">&lt;p&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;strong&gt;&lt;/strong&gt;')">&lt;strong&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;em&gt;&lt;/em&gt;')">&lt;em&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;a href=&quot;&quot;&gt;&lt;/a&gt;')">&lt;a&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;img src=&quot;&quot; alt=&quot;&quot;&gt;')">&lt;img&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;ul&gt;\n  &lt;li&gt;&lt;/li&gt;\n&lt;/ul&gt;')">&lt;ul&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;ol&gt;\n  &lt;li&gt;&lt;/li&gt;\n&lt;/ol&gt;')">&lt;ol&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;div&gt;&lt;/div&gt;')">&lt;div&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;span&gt;&lt;/span&gt;')">&lt;span&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;br&gt;')">&lt;br&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;hr&gt;')">&lt;hr&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;blockquote&gt;&lt;/blockquote&gt;')">&lt;blockquote&gt;</button>
+      <button class="insert-btn" onclick="ins('&lt;table&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Col 1&lt;/th&gt;\n    &lt;th&gt;Col 2&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Dato&lt;/td&gt;\n    &lt;td&gt;Dato&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;')">&lt;table&gt;</button>
+    </div>
+  </div>
+
+  <div class="sec-title">Ejemplos listos para explorar</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-bottom:1rem">
+    <button class="insert-btn" style="padding:.7rem;text-align:left;font-family:var(--font-sans,system-ui)" onclick="loadExample('formulario')">Formulario de contacto</button>
+    <button class="insert-btn" style="padding:.7rem;text-align:left;font-family:var(--font-sans,system-ui)" onclick="loadExample('tabla')">Tabla de datos</button>
+    <button class="insert-btn" style="padding:.7rem;text-align:left;font-family:var(--font-sans,system-ui)" onclick="loadExample('tarjeta')">Tarjeta de perfil</button>
+    <button class="insert-btn" style="padding:.7rem;text-align:left;font-family:var(--font-sans,system-ui)" onclick="loadExample('articulo')">Artículo de blog</button>
+    <button class="insert-btn" style="padding:.7rem;text-align:left;font-family:var(--font-sans,system-ui)" onclick="loadExample('nav')">Menú de navegación</button>
+  </div>
+
+  <button class="next-btn" onclick="goChap(4)">Poner a prueba lo aprendido →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CAPÍTULO 5 — QUIZ
+════════════════════════════════════════════════ -->
+<div class="chapter" id="chap4">
+  <div class="sec-title">Quiz — Pon a prueba lo que aprendiste</div>
+  <div id="quizContainer"></div>
+</div>
+
+</div>
+
+<script>
+const TAGS = [
+  {cat:'Texto',tag:'<h1> — <h6>',desc:'Encabezados del h1 (más grande e importante) al h6 (más pequeño). Solo debe haber un h1 por página, ya que es el título principal para SEO y accesibilidad.',ex:'<h1>Título principal</h1>\n<h2>Sección importante</h2>\n<h3>Subsección</h3>',prev:'<h1 style="font-size:1.6rem;margin:.1rem 0">Título principal</h1><h2 style="font-size:1.2rem;margin:.1rem 0">Sección importante</h2><h3 style="font-size:1rem;margin:.1rem 0">Subsección</h3>',tips:['Solo un h1 por página','Siguen jerarquía lógica h1→h2→h3','El h1 es clave para el SEO']},
+  {cat:'Texto',tag:'<p>',desc:'Define un párrafo de texto. Es un elemento de bloque — ocupa toda la línea disponible y tiene margen superior e inferior por defecto.',ex:'<p>Este es un párrafo de texto normal.</p>\n<p>Este es otro párrafo separado.</p>',prev:'<p style="margin:.3rem 0">Este es un párrafo de texto normal.</p><p style="margin:.3rem 0">Este es otro párrafo separado.</p>',tips:['Elemento de bloque','No usar <br> para separar párrafos','Usa CSS para controlar el espaciado']},
+  {cat:'Texto',tag:'<strong>',desc:'Indica texto de importancia semántica, renderizado en negrita. A diferencia de <b>, tiene peso semántico y afecta a los lectores de pantalla.',ex:'El precio es <strong>$99</strong> por mes.',prev:'El precio es <strong>$99</strong> por mes.',tips:['Semántico: significa "importante"','<b> solo aplica estilo visual','Afecta a lectores de pantalla']},
+  {cat:'Texto',tag:'<em>',desc:'Énfasis semántico, renderizado en cursiva. Los lectores de pantalla cambian su entonación al leerlo. Diferente de <i> que es solo visual.',ex:'Debes <em>siempre</em> cerrar las etiquetas.',prev:'Debes <em>siempre</em> cerrar las etiquetas.',tips:['Semántico: significa "énfasis"','<i> solo es estilo visual','Se puede anidar con <strong>']},
+  {cat:'Texto',tag:'<span>',desc:'Contenedor en línea sin semántica propia. Se usa para aplicar estilos CSS a partes específicas del texto sin afectar el flujo.',ex:'Texto normal con <span style="color:red;font-weight:bold">parte en rojo</span> y sigue.',prev:'Texto normal con <span style="color:red;font-weight:bold">parte en rojo</span> y sigue.',tips:['Sin significado semántico','Para estilos con CSS','Inline, no rompe el flujo']},
+  {cat:'Texto',tag:'<mark>',desc:'Resalta texto como si se usara un marcador fluorescente. Indica relevancia en el contexto actual, como resultados de búsqueda.',ex:'El resultado es: <mark>HTML semántico</mark>.',prev:'El resultado es: <mark>HTML semántico</mark>.',tips:['Fondo amarillo por defecto','Para resultados de búsqueda','Personalizable con CSS']},
+  {cat:'Texto',tag:'<blockquote>',desc:'Cita larga de otra fuente. El atributo cite acepta la URL de la fuente. El navegador agrega sangría por defecto.',ex:'<blockquote cite="https://fuente.com">\n  "La web es para todos."\n  — Tim Berners-Lee\n</blockquote>',prev:'<blockquote style="border-left:3px solid #aaa;padding-left:1rem;color:#555;font-style:italic;margin:.5rem 0">"La web es para todos." — Tim Berners-Lee</blockquote>',tips:['Para citas largas','Usa <q> para citas cortas en línea','El atributo cite acepta URL']},
+  {cat:'Texto',tag:'<code>',desc:'Fragmento de código fuente. Usa fuente monoespaciada. Para bloques de código de múltiples líneas, envolver en <pre>.',ex:'Usa la función <code>console.log()</code> para depurar.',prev:'Usa la función <code>console.log()</code> para depurar.',tips:['Monoespaciado por defecto','Combinar con <pre> para bloques','No interpreta HTML']},
+  {cat:'Estructura',tag:'<div>',desc:'Contenedor bloque genérico sin significado semántico. Es el elemento más usado para crear layouts y aplicar estilos CSS. Solo usar cuando ninguna etiqueta semántica aplique.',ex:'<div class="tarjeta">\n  <h2>Título</h2>\n  <p>Contenido de la tarjeta</p>\n</div>',prev:'<div style="border:1px solid #ddd;border-radius:8px;padding:12px"><h2 style="font-size:1rem;margin:.2rem 0">Título</h2><p style="margin:.2rem 0;font-size:.9rem">Contenido de la tarjeta</p></div>',tips:['Sin semántica propia','Preferir etiquetas semánticas','Usar con class para CSS/JS']},
+  {cat:'Estructura',tag:'<header>',desc:'Encabezado introductorio de la página o de una sección. Típicamente contiene el logo, título principal y navegación.',ex:'<header>\n  <h1>Mi Sitio</h1>\n  <nav>...menú...</nav>\n</header>',prev:'<header style="background:#f5f5f5;padding:.75rem;border-radius:6px"><h1 style="font-size:1.1rem;margin:0">Mi Sitio</h1><nav style="font-size:.85rem;color:#555">...menú...</nav></header>',tips:['Puede haber varios por página','Uno global + uno por article','No confundir con <head>']},
+  {cat:'Estructura',tag:'<nav>',desc:'Define un bloque de enlaces de navegación. Solo usar para los menús principales — no para todos los grupos de enlaces.',ex:'<nav>\n  <a href="/">Inicio</a>\n  <a href="/blog">Blog</a>\n  <a href="/contacto">Contacto</a>\n</nav>',prev:'<nav style="display:flex;gap:12px;font-size:.9rem"><a href="#" style="color:#185FA5">Inicio</a><a href="#" style="color:#185FA5">Blog</a><a href="#" style="color:#185FA5">Contacto</a></nav>',tips:['Para menús de navegación','Mejora accesibilidad con ARIA','Puede estar en header o footer']},
+  {cat:'Estructura',tag:'<main>',desc:'Contenido principal y único de la página. Solo debe haber uno por documento. Los motores de búsqueda lo usan para identificar el contenido relevante.',ex:'<main>\n  <h1>Artículo principal</h1>\n  <p>Contenido central...</p>\n</main>',prev:'<main style="border:1.5px dashed #aaa;padding:.75rem;border-radius:6px;font-size:.85rem"><strong>main</strong> — contenido único de la página</main>',tips:['Solo uno por documento','No incluir header/footer aquí','Clave para accesibilidad']},
+  {cat:'Estructura',tag:'<article>',desc:'Contenido independiente y autocontenido que tendría sentido por sí solo fuera del contexto de la página. Ideal para entradas de blog, noticias, tarjetas de productos.',ex:'<article>\n  <h2>Nombre del producto</h2>\n  <p>Descripción...</p>\n  <p>Precio: $99</p>\n</article>',prev:'<article style="border:1px solid #ddd;border-radius:8px;padding:.75rem"><h2 style="font-size:1rem;margin:.1rem 0">Producto A</h2><p style="font-size:.85rem;margin:.1rem 0">Descripción del producto.</p><p style="font-size:.85rem;font-weight:bold;margin:.1rem 0">$99</p></article>',tips:['Debe tener sentido solo','Para posts, noticias, productos','Puede tener su propio header/footer']},
+  {cat:'Estructura',tag:'<section>',desc:'Agrupa contenido temáticamente relacionado dentro de main o article. Siempre debe tener un heading (h2, h3...) que lo identifique.',ex:'<section>\n  <h2>Sobre nosotros</h2>\n  <p>Somos una empresa...</p>\n</section>',prev:'<section style="border-left:3px solid #185FA5;padding:.75rem;margin:.25rem 0"><h2 style="font-size:1rem;margin:.1rem 0">Sobre nosotros</h2><p style="font-size:.85rem;margin:.1rem 0">Somos una empresa...</p></section>',tips:['Siempre con un heading','Más semántico que <div>','Agrupa por tema']},
+  {cat:'Estructura',tag:'<footer>',desc:'Pie de página del documento o de una sección. Típicamente contiene información de copyright, links de contacto, mapa del sitio.',ex:'<footer>\n  <p>&copy; 2024 Mi Empresa</p>\n  <p>Contacto: info@empresa.com</p>\n</footer>',prev:'<footer style="background:#f5f5f5;padding:.75rem;border-radius:6px;font-size:.85rem;color:#555"><p style="margin:.1rem 0">© 2024 Mi Empresa</p><p style="margin:.1rem 0">Contacto: info@empresa.com</p></footer>',tips:['Puede haber varios por página','Uno global + uno por article','Para copyright y contacto']},
+  {cat:'Estructura',tag:'<aside>',desc:'Contenido relacionado pero complementario al contenido principal. Sidebar, publicidades, enlaces relacionados, notas al margen.',ex:'<aside>\n  <h3>Artículos relacionados</h3>\n  <ul>\n    <li><a href="#">Otro artículo</a></li>\n  </ul>\n</aside>',prev:'<aside style="background:#f9f9f9;border-left:3px solid #ddd;padding:.75rem;font-size:.85rem"><h3 style="font-size:.9rem;margin:.1rem 0">Relacionados</h3><ul style="margin:.25rem 0;padding-left:1.25rem"><li><a href="#" style="color:#185FA5">Otro artículo</a></li></ul></aside>',tips:['Contenido complementario','Para sidebar','Se puede ubicar a los lados']},
+  {cat:'Enlaces',tag:'<a>',desc:'Hipervínculo. El atributo href define el destino. Puede apuntar a URLs, secciones internas (#id), emails (mailto:) o teléfonos (tel:).',ex:'<a href="https://google.com" target="_blank">Google</a>\n<a href="#contacto">Ir a contacto</a>\n<a href="mailto:yo@mail.com">Enviar email</a>\n<a href="tel:+57300">Llamar</a>',prev:'<a href="#" style="color:#185FA5;display:block;margin:.2rem 0">Enlace externo</a><a href="#" style="color:#185FA5;display:block;margin:.2rem 0">Ir a sección</a><a href="#" style="color:#185FA5;display:block;margin:.2rem 0">Enviar email</a>',tips:['target="_blank" abre en pestaña nueva','rel="noopener" por seguridad','download para descargar archivos']},
+  {cat:'Media',tag:'<img>',desc:'Inserta una imagen. No tiene etiqueta de cierre. El atributo alt es obligatorio por accesibilidad y SEO — describe la imagen para lectores de pantalla y cuando la imagen no carga.',ex:'<img\n  src="foto.jpg"\n  alt="Descripción clara"\n  width="800"\n  height="600"\n  loading="lazy"\n>',prev:'<div style="background:#f0f0f0;border-radius:6px;padding:1rem;text-align:center;color:#888;font-size:13px">[imagen: foto.jpg — 800×600]</div>',tips:['alt es obligatorio','loading="lazy" mejora rendimiento','Siempre definir width y height']},
+  {cat:'Media',tag:'<video>',desc:'Reproduce videos. Soporta múltiples formatos con la etiqueta source. El atributo controls muestra los controles nativos del navegador.',ex:'<video controls width="640" poster="thumb.jpg">\n  <source src="video.webm" type="video/webm">\n  <source src="video.mp4" type="video/mp4">\n</video>',prev:'<div style="background:#111;border-radius:6px;padding:1.5rem;text-align:center;color:#888;font-size:13px">[reproductor de video]<br>▶ video.mp4</div>',tips:['Múltiples sources para compatibilidad','poster muestra imagen de portada','autoplay muted para videos decorativos']},
+  {cat:'Media',tag:'<audio>',desc:'Reproduce audio. Similar a video, admite múltiples formatos. Los formatos más compatibles son mp3 y ogg.',ex:'<audio controls>\n  <source src="audio.mp3" type="audio/mpeg">\n  <source src="audio.ogg" type="audio/ogg">\n</audio>',prev:'<div style="background:#f5f5f5;border-radius:6px;padding:.75rem;font-size:13px;color:#555;display:flex;align-items:center;gap:.5rem"><span>♪</span><span>audio.mp3 — reproductor</span></div>',tips:['mp3 es el formato más compatible','preload="none" mejora rendimiento','Siempre proveer alternativa de texto']},
+  {cat:'Listas',tag:'<ul> + <li>',desc:'Lista desordenada con viñetas. Cada elemento de la lista es un <li>. El estilo de las viñetas es configurable con CSS list-style-type.',ex:'<ul>\n  <li>HTML — estructura</li>\n  <li>CSS — estilos</li>\n  <li>JavaScript — lógica</li>\n</ul>',prev:'<ul style="margin:.3rem 0;padding-left:1.5rem"><li>HTML — estructura</li><li>CSS — estilos</li><li>JavaScript — lógica</li></ul>',tips:['Para listas sin orden específico','Se puede anidar dentro de <li>','style con list-style-type']},
+  {cat:'Listas',tag:'<ol> + <li>',desc:'Lista ordenada con números. El atributo type cambia el tipo (1, a, A, i, I). El atributo start permite comenzar desde un número distinto de 1.',ex:'<ol type="A">\n  <li>Primer paso</li>\n  <li>Segundo paso</li>\n  <li>Tercer paso</li>\n</ol>',prev:'<ol style="margin:.3rem 0;padding-left:1.5rem;list-style-type:upper-alpha"><li>Primer paso</li><li>Segundo paso</li><li>Tercer paso</li></ol>',tips:['type="A" para letras mayúsculas','start="5" para empezar en 5','reversed para orden inverso']},
+  {cat:'Listas',tag:'<dl>, <dt>, <dd>',desc:'Lista de definiciones (descripción). dl es la lista, dt (definition term) es el término y dd (definition description) es la descripción. Ideal para glosarios y metadatos.',ex:'<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado web</dd>\n  <dt>CSS</dt>\n  <dd>Hojas de estilo en cascada</dd>\n</dl>',prev:'<dl style="margin:.3rem 0"><dt style="font-weight:bold">HTML</dt><dd style="margin-left:1.5rem;color:#555;font-size:.9rem">Lenguaje de marcado web</dd><dt style="font-weight:bold">CSS</dt><dd style="margin-left:1.5rem;color:#555;font-size:.9rem">Hojas de estilo en cascada</dd></dl>',tips:['Para glosarios y definiciones','Un dt puede tener varios dd','Buen para metadatos de artículos']},
+  {cat:'Tablas',tag:'<table>',desc:'Define una tabla de datos. Siempre usar para datos tabulares, nunca para layouts. Incluye thead, tbody y tfoot para estructura semántica correcta.',ex:'<table>\n  <thead>\n    <tr><th>Nombre</th><th>Precio</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Producto A</td><td>$50</td></tr>\n    <tr><td>Producto B</td><td>$80</td></tr>\n  </tbody>\n</table>',prev:'<table style="border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #ddd;padding:4px 8px;background:#f5f5f5">Nombre</th><th style="border:1px solid #ddd;padding:4px 8px;background:#f5f5f5">Precio</th></tr></thead><tbody><tr><td style="border:1px solid #ddd;padding:4px 8px">Producto A</td><td style="border:1px solid #ddd;padding:4px 8px">$50</td></tr><tr><td style="border:1px solid #ddd;padding:4px 8px">Producto B</td><td style="border:1px solid #ddd;padding:4px 8px">$80</td></tr></tbody></table>',tips:['Solo para datos tabulares','colspan/rowspan para celdas fusionadas','scope="col/row" para accesibilidad']},
+  {cat:'Formularios',tag:'<form>',desc:'Contenedor de formulario. El atributo action define a dónde se envían los datos, method define si es GET o POST. Sin action, se envía a la misma página.',ex:'<form action="/enviar" method="post">\n  <label for="nombre">Nombre:</label>\n  <input type="text" id="nombre" name="nombre">\n  <button type="submit">Enviar</button>\n</form>',prev:'<form style="font-size:.9rem"><label>Nombre: </label><input type="text" placeholder="Tu nombre" style="border:1px solid #ddd;padding:4px 8px;border-radius:4px;margin:0 4px"><button style="background:#185FA5;color:white;border:none;padding:4px 12px;border-radius:4px;cursor:pointer">Enviar</button></form>',tips:['method="post" para datos sensibles','novalidate desactiva validación nativa','Siempre asociar label con input']},
+  {cat:'Formularios',tag:'<input>',desc:'Campo de entrada. El atributo type define qué tipo de datos acepta. Hay más de 20 tipos: text, email, password, number, date, color, file, checkbox, radio...',ex:'<input type="text" placeholder="Nombre">\n<input type="email" placeholder="correo@mail.com">\n<input type="password">\n<input type="number" min="1" max="100">\n<input type="date">\n<input type="color" value="#185FA5">',prev:'<div style="display:flex;flex-direction:column;gap:6px;font-size:13px"><input type="text" placeholder="Nombre" style="border:1px solid #ddd;padding:4px 8px;border-radius:4px"><input type="email" placeholder="correo@mail.com" style="border:1px solid #ddd;padding:4px 8px;border-radius:4px"><input type="date" style="border:1px solid #ddd;padding:4px 8px;border-radius:4px"></div>',tips:['required para campo obligatorio','placeholder solo es sugerencia','Siempre usar label asociado']},
+  {cat:'Formularios',tag:'<select>',desc:'Menú desplegable. Contiene elementos <option> y puede agruparlos con <optgroup>. El atributo multiple permite selección múltiple.',ex:'<select name="pais">\n  <optgroup label="Latinoamérica">\n    <option value="co">Colombia</option>\n    <option value="mx">México</option>\n  </optgroup>\n  <option value="otro">Otro</option>\n</select>',prev:'<select style="border:1px solid #ddd;padding:4px 8px;border-radius:4px;font-size:13px"><optgroup label="Latinoamérica"><option>Colombia</option><option>México</option></optgroup><option>Otro</option></select>',tips:['optgroup agrupa opciones','multiple para selección múltiple','selected para valor por defecto']},
+  {cat:'Formularios',tag:'<textarea>',desc:'Campo de texto de múltiples líneas. A diferencia de input, tiene contenido y cierre. rows y cols definen el tamaño inicial.',ex:'<textarea\n  name="mensaje"\n  rows="4"\n  placeholder="Escribe tu mensaje..."\n  maxlength="500"\n></textarea>',prev:'<textarea rows="3" placeholder="Escribe tu mensaje..." style="border:1px solid #ddd;padding:6px 8px;border-radius:4px;font-size:13px;width:100%;resize:vertical"></textarea>',tips:['rows/cols definen tamaño inicial','maxlength limita caracteres','resize:none en CSS para deshabilitar resize']},
+];
+
+const CATS = [...new Set(TAGS.map(t=>t.cat))];
+let activeCat = 'Texto';
+
+function renderTagExplorer(){
+  const total = document.getElementById('tagCount');
+  if(total) total.textContent = TAGS.length + ' etiquetas';
+  const catBtns = document.getElementById('tagCatBtns');
+  if(!catBtns) return;
+  catBtns.innerHTML = CATS.map(c=>`<button class="chip ${c===activeCat?'chip-blue':'chip-purple'}" onclick="filterCat('${c}')">${c} (${TAGS.filter(t=>t.cat===c).length})</button>`).join('');
+  const grid = document.getElementById('tagGrid');
+  const filtered = TAGS.filter(t=>t.cat===activeCat);
+  grid.innerHTML = filtered.map((t,i)=>`<div class="tag-card" id="tc${i}" onclick="selectTag(${TAGS.indexOf(t)})"><div class="tc">${t.tag}</div><div class="td">${t.desc.split('.')[0]}.</div></div>`).join('');
+  document.getElementById('tagPanel').style.display='none';
+}
+
+function filterCat(c){activeCat=c;renderTagExplorer();}
+
+function selectTag(idx){
+  const t=TAGS[idx];
+  const p=document.getElementById('tagPanel');
+  p.style.display='block';
+  const tipHtml = t.tips.map(tip=>`<span class="tip tip-blue">${tip}</span>`).join('');
+  const codeHtml = t.ex.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  p.innerHTML=`
+    <div class="tag-panel-header">
+      <div class="tag-panel-name">${t.tag}</div>
+      <span class="chip chip-teal">${t.cat}</span>
+    </div>
+    <div class="tag-panel-desc">${t.desc}</div>
+    <div class="concept-label">Código</div>
+    <div class="code-wrap" style="margin:.5rem 0 .75rem">
+      <div class="code-header"><span class="code-lang">HTML</span><button class="copy-btn2" onclick="copyCode(this)">Copiar</button></div>
+      <pre>${codeHtml}</pre>
+    </div>
+    <div class="concept-label" style="margin-bottom:.5rem">Resultado en el navegador</div>
+    <div class="preview-frame">${t.prev}</div>
+    <div class="tips" style="margin-top:.75rem">${tipHtml}</div>
+  `;
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function goChap(i){
+  document.querySelectorAll('.chapter').forEach((c,j)=>c.classList.toggle('active',j===i));
+  document.querySelectorAll('.chap-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  if(i===1) renderTagExplorer();
+  if(i===3) liveUpdate();
+  if(i===4) renderQuiz();
+}
+
+function liveUpdate(){
+  const ed=document.getElementById('liveEditor');
+  const pv=document.getElementById('livePreview');
+  if(ed&&pv) pv.innerHTML=ed.value;
+}
+
+function ins(code){
+  const ta=document.getElementById('liveEditor');
+  if(!ta) return;
+  const s=ta.selectionStart, e=ta.selectionEnd;
+  ta.value=ta.value.slice(0,s)+'\n'+code+'\n'+ta.value.slice(e);
+  ta.selectionStart=ta.selectionEnd=s+code.length+2;
+  liveUpdate();
+}
+
+const EXAMPLES = {
+  formulario:`<h2>Contacto</h2>
+<form>
+  <p>
+    <label for="nombre">Nombre:</label><br>
+    <input type="text" id="nombre" placeholder="Tu nombre completo">
+  </p>
+  <p>
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" placeholder="correo@ejemplo.com">
+  </p>
+  <p>
+    <label for="asunto">Asunto:</label><br>
+    <select id="asunto">
+      <option>Consulta general</option>
+      <option>Soporte técnico</option>
+      <option>Ventas</option>
+    </select>
+  </p>
+  <p>
+    <label for="msg">Mensaje:</label><br>
+    <textarea id="msg" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+  </p>
+  <button type="submit">Enviar mensaje</button>
+</form>`,
+  tabla:`<h2>Comparativa de productos</h2>
+<table border="1" style="border-collapse:collapse;width:100%">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Categoría</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Laptop Pro</td>
+      <td>$1,200</td>
+      <td>15</td>
+      <td>Electrónica</td>
+    </tr>
+    <tr>
+      <td>Auriculares HD</td>
+      <td>$89</td>
+      <td>42</td>
+      <td>Audio</td>
+    </tr>
+    <tr>
+      <td>Mouse Ergonómico</td>
+      <td>$45</td>
+      <td>78</td>
+      <td>Periféricos</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3">Total en inventario</td>
+      <td>135 unidades</td>
+    </tr>
+  </tfoot>
+</table>`,
+  tarjeta:`<article style="max-width:320px;border:1px solid #ddd;border-radius:12px;overflow:hidden">
+  <img src="https://via.placeholder.com/320x180/185FA5/ffffff?text=Foto" 
+       alt="Foto de perfil" width="320" height="180"
+       style="width:100%;display:block">
+  <div style="padding:16px">
+    <h2>Ana García</h2>
+    <p><em>Desarrolladora Front-end</em></p>
+    <p>Apasionada por el diseño web y la experiencia de usuario. 5 años de experiencia en HTML, CSS y JavaScript.</p>
+    <p>
+      <a href="mailto:ana@mail.com">ana@mail.com</a> ·
+      <a href="tel:+573001234567">+57 300 123</a>
+    </p>
+  </div>
+</article>`,
+  articulo:`<article>
+  <header>
+    <h1>Cómo aprender HTML en 2024</h1>
+    <p>Por <strong>Juan López</strong> · <time datetime="2024-01-15">15 enero 2024</time></p>
+  </header>
+
+  <p>Aprender HTML es el primer paso para convertirte en desarrollador web. Es un lenguaje 
+  <strong>accesible para principiantes</strong> y fundamental para cualquier carrera en tecnología.</p>
+
+  <h2>¿Por dónde empezar?</h2>
+  <ol>
+    <li>Aprende la estructura básica del documento</li>
+    <li>Practica con las etiquetas más comunes</li>
+    <li>Construye tu primera página completa</li>
+  </ol>
+
+  <blockquote>
+    "El mejor momento para empezar fue ayer. El segundo mejor momento es ahora."
+  </blockquote>
+
+  <footer>
+    <p><small>Categoría: <a href="#">Tutoriales</a> · 5 min de lectura</small></p>
+  </footer>
+</article>`,
+  nav:`<header>
+  <h1>Mi Portafolio</h1>
+  <nav>
+    <ul style="list-style:none;display:flex;gap:20px;padding:0">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio">
+    <h2>Bienvenido</h2>
+    <p>Soy desarrollador web y este es mi portafolio.</p>
+  </section>
+  
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <p>Me especializo en desarrollo front-end con HTML, CSS y JavaScript.</p>
+  </section>
+</main>`
+};
+
+function loadExample(key){
+  const ta=document.getElementById('liveEditor');
+  if(ta){ta.value=EXAMPLES[key];liveUpdate();}
+}
+
+function copyCode(btn){
+  const pre=btn.closest('.code-wrap').querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent.trim()).then(()=>{
+    btn.textContent='Copiado';setTimeout(()=>btn.textContent='Copiar',1500);
+  });
+}
+
+const QUIZ = [
+  {q:'¿Qué significa HTML?',opts:['HyperText Markup Language','High Tech Modern Layout','HyperText Making Links','HyperTool Markup Logic'],ans:0,exp:'HTML = HyperText Markup Language. "Hiper" porque los enlaces conectan documentos, "Markup" porque marca el contenido con etiquetas.'},
+  {q:'¿Cuál es la etiqueta correcta para el párrafo más importante de la página (el título principal)?',opts:['<p>','<title>','<h1>','<main>'],ans:2,exp:'<h1> es el encabezado de primer nivel, el más importante. Solo debe haber uno por página — es clave para SEO y accesibilidad.'},
+  {q:'¿Cómo se escribe correctamente una etiqueta de cierre?',opts:['<p/>','[/p]','</p>','<end p>'],ans:2,exp:'La barra "/" al inicio indica cierre: </p>. Esta convención viene desde el inicio de HTML y es universal.'},
+  {q:'¿Qué atributo de <img> es obligatorio por accesibilidad?',opts:['src','width','alt','href'],ans:2,exp:'El atributo alt describe la imagen para lectores de pantalla y cuando la imagen no carga. Sin él, la página no es accesible.'},
+  {q:'¿En qué parte del documento HTML va el contenido visible para el usuario?',opts:['<head>','<html>','<meta>','<body>'],ans:3,exp:'El <body> contiene todo lo visible: textos, imágenes, botones, formularios. El <head> contiene metadatos invisibles.'},
+  {q:'¿Para qué se usa la etiqueta <strong>?',opts:['Solo para poner texto en negrita visualmente','Para indicar texto de importancia semántica','Para hacer texto más grande','Para resaltar con color'],ans:1,exp:'<strong> tiene significado semántico: indica que el contenido es importante. Los lectores de pantalla le dan énfasis de voz, no es solo estilo visual.'},
+  {q:'¿Qué diferencia hay entre <ul> y <ol>?',opts:['No hay diferencia','ul es para listas largas, ol para cortas','ul tiene viñetas (sin orden), ol tiene números (ordenada)','ul es HTML viejo, ol es moderno'],ans:2,exp:'<ul> (unordered list) usa viñetas para listas sin orden específico. <ol> (ordered list) numera los elementos cuando el orden importa.'},
+  {q:'¿Qué etiqueta semántica deberías usar para el menú de navegación?',opts:['<div class="menu">','<nav>','<ul>','<menu>'],ans:1,exp:'<nav> es la etiqueta semántica correcta para navegación. Le dice al navegador y a los motores de búsqueda que ese bloque es el menú de navegación.'},
+];
+
+let qIdx=0, score=0, answered=false;
+
+function renderQuiz(){
+  qIdx=0; score=0; answered=false;
+  const c=document.getElementById('quizContainer');
+  if(!c) return;
+  renderQuestion(c);
+}
+
+function renderQuestion(c){
+  if(qIdx>=QUIZ.length){
+    const pct=Math.round(score/QUIZ.length*100);
+    const msg=pct===100?'¡Perfecto! Dominaste todos los conceptos de HTML básico.':pct>=75?'¡Muy bien! Tienes una sólida base de HTML. Sigue practicando.':pct>=50?'Buen inicio. Repasa los conceptos que fallaste y vuelve a intentarlo.':'Te recomiendo repasar los capítulos anteriores y volver a intentarlo.';
+    c.innerHTML=`<div class="quiz-score">
+      <div class="score-num">${score}/${QUIZ.length}</div>
+      <div class="score-label">${pct}% correcto</div>
+      <div class="score-msg">${msg}</div>
+      <button class="next-btn" style="margin:1.5rem auto 0;display:inline-flex" onclick="renderQuiz()">Volver a intentar</button>
+      <button class="next-btn" style="margin:1rem auto 0;display:inline-flex" onclick="sendPrompt('Quiero aprender CSS ahora que ya sé HTML')">Siguiente: aprender CSS ↗</button>
+    </div>`;
+    return;
+  }
+  const q=QUIZ[qIdx];
+  const dots=QUIZ.map((_,i)=>`<div class="qp-dot ${i<qIdx?'done':i===qIdx?'active':''}"></div>`).join('');
+  c.innerHTML=`
+    <div class="quiz-progress">${dots}</div>
+    <div class="concept" style="margin-bottom:1rem">
+      <div class="concept-label">Pregunta ${qIdx+1} de ${QUIZ.length}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="qopt" onclick="pickOpt(this,${i})">${o}</button>`).join('')}</div>
+      <div class="quiz-fb" id="qfb"></div>
+    </div>
+  `;
+  answered=false;
+}
+
+function pickOpt(btn,i){
+  if(answered) return;
+  answered=true;
+  const q=QUIZ[qIdx];
+  btn.closest('.quiz-opts').querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const correct=i===q.ans;
+  btn.classList.add(correct?'correct':'wrong');
+  if(!correct) btn.closest('.quiz-opts').querySelectorAll('.qopt')[q.ans].classList.add('correct');
+  if(correct) score++;
+  const fb=document.getElementById('qfb');
+  fb.classList.add('show');
+  fb.style.background=correct?'var(--teal-bg)':'var(--coral-bg)';
+  fb.style.color=correct?'var(--teal-text)':'var(--coral-text)';
+  fb.innerHTML=`<strong>${correct?'Correcto':'Incorrecto'}</strong> — ${q.exp}
+    <br><br><button class="next-btn" style="font-size:13px;padding:7px 16px" onclick="qIdx++;renderQuestion(document.getElementById('quizContainer'))">${qIdx+1<QUIZ.length?'Siguiente pregunta →':'Ver resultados →'}</button>`;
+}
+
+liveUpdate();
+</script>

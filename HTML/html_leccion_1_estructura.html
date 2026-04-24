@@ -1,0 +1,347 @@
+
+<style>
+  .lesson { font-family: var(--font-sans); padding: 1.5rem 0; }
+  .step-nav { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+  .step-btn { font-size: 12px; padding: 6px 14px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: none; color: var(--color-text-secondary); cursor: pointer; transition: all .15s; }
+  .step-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); font-weight: 500; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .label { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px; }
+  .code-block { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 1rem; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; margin: 1rem 0; overflow-x: auto; white-space: pre; }
+  .tag { color: #185FA5; }
+  .attr { color: #854F0B; }
+  .val { color: #3B6D11; }
+  .comment { color: var(--color-text-tertiary); font-style: italic; }
+  .preview-box { background: #fff; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 1.25rem; color: #111; font-family: Georgia, serif; }
+  .preview-box h1 { font-size: 1.8rem; margin: 0 0 .5rem; }
+  .preview-box h2 { font-size: 1.3rem; margin: .75rem 0 .4rem; }
+  .preview-box p  { font-size: 1rem; margin: .5rem 0; line-height: 1.6; }
+  .preview-box ul, .preview-box ol { padding-left: 1.5rem; margin: .5rem 0; font-size: 1rem; }
+  .analogy { background: var(--color-background-warning); border-left: 3px solid var(--color-border-warning); border-radius: 0; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .analogy-label { font-size: 11px; color: var(--color-text-warning); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+  .analogy p { font-size: 14px; color: var(--color-text-primary); margin: 0; line-height: 1.6; }
+  .tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+  .tag-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: .75rem 1rem; cursor: pointer; transition: background .15s; }
+  .tag-card:hover { background: var(--color-background-info); }
+  .tag-card .tc { font-family: var(--font-mono); font-size: 13px; color: #185FA5; font-weight: 500; }
+  .tag-card .td { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .tag-detail { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1rem; display: none; }
+  .tag-detail.show { display: block; }
+  .sandbox-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); overflow: hidden; margin: 1rem 0; }
+  .sandbox-editor { display: flex; flex-direction: column; }
+  .sandbox-header { font-size: 11px; color: var(--color-text-tertiary); padding: 8px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); display: flex; justify-content: space-between; align-items: center; letter-spacing: .04em; text-transform: uppercase; }
+  .sandbox-editor textarea { flex: 1; min-height: 200px; font-family: var(--font-mono); font-size: 12px; padding: .75rem; border: none; background: var(--color-background-secondary); color: var(--color-text-primary); outline: none; resize: vertical; border-right: 0.5px solid var(--color-border-secondary); }
+  .sandbox-preview { background: #fff; padding: 1rem; font-family: Georgia, serif; color: #111; font-size: 14px; line-height: 1.6; overflow: auto; }
+  .run-btn { font-size: 10px; padding: 3px 10px; border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); background: none; color: var(--color-text-info); cursor: pointer; letter-spacing: .04em; text-transform: uppercase; }
+  .run-btn:hover { background: var(--color-background-info); }
+  .quiz-opt { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: .75rem 1rem; cursor: pointer; font-size: 14px; color: var(--color-text-primary); margin: 6px 0; display: block; width: 100%; text-align: left; transition: all .15s; }
+  .quiz-opt:hover { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  .quiz-opt.correct { background: var(--color-background-success); color: var(--color-text-success); border-color: var(--color-border-success); }
+  .quiz-opt.wrong   { background: var(--color-background-danger);  color: var(--color-text-danger);  border-color: var(--color-border-danger);  }
+  .quiz-feedback { font-size: 14px; margin-top: .75rem; padding: .75rem 1rem; border-radius: var(--border-radius-md); display: none; }
+  .quiz-feedback.show { display: block; }
+  .progress-dots { display: flex; gap: 6px; align-items: center; margin-bottom: 1.5rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-secondary); }
+  .dot.done { background: #185FA5; }
+  .dot.current { background: #185FA5; width: 10px; height: 10px; }
+</style>
+
+<div class="lesson">
+  <h2 style="font-size:18px;font-weight:500;margin:0 0 1rem;">Lección 1 — HTML desde cero</h2>
+
+  <div class="progress-dots" id="dots"></div>
+
+  <div class="step-nav" id="stepNav"></div>
+
+  <div id="steps"></div>
+</div>
+
+<script>
+const steps = [
+  {
+    title: "¿Qué es HTML?",
+    content: () => `
+      <div class="card">
+        <div class="label">Concepto</div>
+        <p style="font-size:15px;color:var(--color-text-primary);margin:0 0 .75rem;">HTML significa <strong>HyperText Markup Language</strong> — lenguaje de marcado de hipertexto.</p>
+        <p style="font-size:14px;color:var(--color-text-secondary);margin:0;">No es un lenguaje de programación. Es un lenguaje de <em>estructura</em>: le dice al navegador qué es cada cosa en la página.</p>
+      </div>
+      <div class="analogy">
+        <div class="analogy-label">Analogía</div>
+        <p>Imagina construir una casa. HTML es la <strong>estructura</strong> — paredes, puertas, ventanas. CSS es la <strong>pintura y decoración</strong>. JavaScript es la <strong>electricidad e instalaciones</strong> que hacen que las cosas funcionen.</p>
+      </div>
+      <div class="card">
+        <div class="label">¿Cómo funciona?</div>
+        <p style="font-size:14px;color:var(--color-text-secondary);margin:0 0 .5rem;">Escribes etiquetas (tags) que envuelven el contenido. El navegador las lee y muestra el resultado visual.</p>
+        <div class="code-block"><span class="tag">&lt;p&gt;</span>Este texto es un párrafo.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;h1&gt;</span>Este es un título grande.<span class="tag">&lt;/h1&gt;</span></div>
+        <div class="preview-box">
+          <p>Este texto es un párrafo.</p>
+          <h1>Este es un título grande.</h1>
+        </div>
+      </div>
+    `
+  },
+  {
+    title: "Anatomía de una etiqueta",
+    content: () => `
+      <div class="card">
+        <div class="label">Partes de una etiqueta</div>
+        <div class="code-block" style="font-size:15px;"><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://google.com"</span><span class="tag">&gt;</span>Visitar Google<span class="tag">&lt;/a&gt;</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1rem;">
+          <div style="background:var(--color-background-info);border-radius:var(--border-radius-md);padding:.75rem;">
+            <div style="font-size:11px;font-weight:500;color:var(--color-text-info);margin-bottom:4px;">ETIQUETA DE APERTURA</div>
+            <code style="font-size:13px;color:var(--color-text-info);">&lt;a&gt;</code>
+            <p style="font-size:12px;color:var(--color-text-info);margin:4px 0 0;">Abre el elemento</p>
+          </div>
+          <div style="background:var(--color-background-success);border-radius:var(--border-radius-md);padding:.75rem;">
+            <div style="font-size:11px;font-weight:500;color:var(--color-text-success);margin-bottom:4px;">ATRIBUTO</div>
+            <code style="font-size:13px;color:var(--color-text-success);">href="..."</code>
+            <p style="font-size:12px;color:var(--color-text-success);margin:4px 0 0;">Información extra del elemento</p>
+          </div>
+          <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem;">
+            <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px;">CONTENIDO</div>
+            <code style="font-size:13px;color:var(--color-text-primary);">Visitar Google</code>
+            <p style="font-size:12px;color:var(--color-text-secondary);margin:4px 0 0;">Lo que el usuario ve</p>
+          </div>
+          <div style="background:var(--color-background-warning);border-radius:var(--border-radius-md);padding:.75rem;">
+            <div style="font-size:11px;font-weight:500;color:var(--color-text-warning);margin-bottom:4px;">ETIQUETA DE CIERRE</div>
+            <code style="font-size:13px;color:var(--color-text-warning);">&lt;/a&gt;</code>
+            <p style="font-size:12px;color:var(--color-text-warning);margin:4px 0 0;">Cierra el elemento</p>
+          </div>
+        </div>
+      </div>
+      <div class="analogy">
+        <div class="analogy-label">Regla importante</div>
+        <p>Casi toda etiqueta que abre <code>&lt;p&gt;</code> debe cerrarse <code>&lt;/p&gt;</code>. Las etiquetas se <em>anidan</em> como cajas dentro de cajas — siempre cierra primero la más interna.</p>
+      </div>
+    `
+  },
+  {
+    title: "El documento base",
+    content: () => `
+      <div class="card">
+        <div class="label">Esqueleto mínimo de toda página web</div>
+        <div class="code-block"><span class="comment">&lt;!-- 1. Tipo de documento --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+
+<span class="comment">&lt;!-- 2. Raíz del documento --&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"es"</span><span class="tag">&gt;</span>
+
+  <span class="comment">&lt;!-- 3. Cabeza: info invisible --&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Mi primera página<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+
+  <span class="comment">&lt;!-- 4. Cuerpo: lo visible --&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>¡Hola Mundo!<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Mi primera página web.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:1rem 0;">
+        <div class="card" style="margin:0;">
+          <div style="font-family:var(--font-mono);font-size:12px;color:#185FA5;margin-bottom:6px;">&lt;!DOCTYPE html&gt;</div>
+          <p style="font-size:12px;color:var(--color-text-secondary);margin:0;">Le dice al navegador que es HTML5 moderno. Siempre va en la primera línea.</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <div style="font-family:var(--font-mono);font-size:12px;color:#185FA5;margin-bottom:6px;">&lt;head&gt;</div>
+          <p style="font-size:12px;color:var(--color-text-secondary);margin:0;">Contiene información invisible: título, codificación, estilos, scripts.</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <div style="font-family:var(--font-mono);font-size:12px;color:#185FA5;margin-bottom:6px;">&lt;body&gt;</div>
+          <p style="font-size:12px;color:var(--color-text-secondary);margin:0;">Todo lo que ves en pantalla va aquí.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    title: "Etiquetas esenciales",
+    content: () => {
+      const tags = [
+        { tag: '<h1> — <h6>', desc: 'Títulos. h1 es el más grande, h6 el más pequeño. Solo un h1 por página.', ex: '<h1>Título</h1>\n<h2>Subtítulo</h2>', prev: '<h1 style="font-size:1.5rem;margin:.25rem 0">Título</h1><h2 style="font-size:1.1rem;margin:.25rem 0">Subtítulo</h2>' },
+        { tag: '<p>', desc: 'Párrafo de texto. Elemento de bloque — ocupa su propia línea.', ex: '<p>Esto es un párrafo.</p>', prev: '<p style="margin:.25rem 0">Esto es un párrafo.</p>' },
+        { tag: '<strong>', desc: 'Texto importante en negrita (con significado semántico).', ex: 'El precio es <strong>$99</strong>.', prev: 'El precio es <strong>$99</strong>.' },
+        { tag: '<em>', desc: 'Énfasis en cursiva (semántico).', ex: 'Esto es <em>muy</em> importante.', prev: 'Esto es <em>muy</em> importante.' },
+        { tag: '<a>', desc: 'Enlace. El atributo href define el destino.', ex: '<a href="https://google.com">Google</a>', prev: '<a href="#" style="color:#185FA5">Google</a>' },
+        { tag: '<img>', desc: 'Imagen. No tiene cierre. src = ruta, alt = descripción.', ex: '<img src="foto.jpg" alt="Mi foto">', prev: '<span style="font-size:12px;color:#888">[ imagen: foto.jpg ]</span>' },
+        { tag: '<ul> y <li>', desc: 'Lista sin orden (con viñetas). Cada item es <li>.', ex: '<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>', prev: '<ul style="margin:.25rem 0;padding-left:1.5rem"><li>HTML</li><li>CSS</li></ul>' },
+        { tag: '<ol> y <li>', desc: 'Lista ordenada (numerada).', ex: '<ol>\n  <li>Paso uno</li>\n  <li>Paso dos</li>\n</ol>', prev: '<ol style="margin:.25rem 0;padding-left:1.5rem"><li>Paso uno</li><li>Paso dos</li></ol>' },
+        { tag: '<div>', desc: 'Contenedor bloque genérico. No tiene estilo propio, se usa con CSS.', ex: '<div class="tarjeta">\n  <h2>Título</h2>\n  <p>Texto</p>\n</div>', prev: '<div style="border:1px dashed #aaa;padding:.5rem;font-size:.85rem"><strong>Título</strong><br>Texto</div>' },
+        { tag: '<span>', desc: 'Contenedor en línea genérico. Para dar estilo a parte del texto.', ex: 'Texto <span style="color:red">rojo</span>.', prev: 'Texto <span style="color:red">rojo</span>.' },
+      ];
+      let html = `<p style="font-size:14px;color:var(--color-text-secondary);margin:0 0 1rem;">Haz clic en cualquier etiqueta para ver un ejemplo en detalle.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;" id="tagGrid">`;
+      tags.forEach((t, i) => {
+        html += `<div class="tag-card" onclick="showTag(${i})">
+          <div class="tc">${t.tag}</div>
+          <div class="td">${t.desc.split('.')[0]}.</div>
+        </div>`;
+      });
+      html += `</div><div class="tag-detail" id="tagDetail"></div>`;
+      window._tags = tags;
+      return html;
+    }
+  },
+  {
+    title: "Prueba el código",
+    content: () => `
+      <p style="font-size:14px;color:var(--color-text-secondary);margin:0 0 1rem;">Escribe HTML en el editor y ve el resultado en tiempo real.</p>
+      <div class="sandbox-wrap">
+        <div class="sandbox-editor">
+          <div class="sandbox-header">
+            <span>editor html</span>
+            <button class="run-btn" onclick="runSandbox()">Actualizar</button>
+          </div>
+          <textarea id="sandboxCode" oninput="runSandbox()" spellcheck="false">&lt;h1&gt;Mi primera página&lt;/h1&gt;
+
+&lt;p&gt;Hola, estoy aprendiendo &lt;strong&gt;HTML&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;HTML estructura&lt;/li&gt;
+  &lt;li&gt;CSS estilos&lt;/li&gt;
+  &lt;li&gt;JavaScript interactividad&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Visita &lt;a href="https://google.com"&gt;Google&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+        <div class="sandbox-preview" id="sandboxPreview"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:1rem;">
+        <button class="run-btn" style="padding:8px;font-size:11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer;background:none;" onclick="setSnippet('lista')">Probar lista</button>
+        <button class="run-btn" style="padding:8px;font-size:11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer;background:none;" onclick="setSnippet('titulos')">Probar títulos</button>
+        <button class="run-btn" style="padding:8px;font-size:11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);cursor:pointer;background:none;" onclick="setSnippet('texto')">Probar texto</button>
+      </div>
+    `
+  },
+  {
+    title: "Mini quiz",
+    content: () => `
+      <div id="quizArea">
+        <div class="card" id="q1">
+          <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin:0 0 1rem;">1. ¿Qué etiqueta se usa para un párrafo de texto?</p>
+          <button class="quiz-opt" onclick="answer(this,'wrong')"><code>&lt;text&gt;</code></button>
+          <button class="quiz-opt" onclick="answer(this,'correct')"><code>&lt;p&gt;</code></button>
+          <button class="quiz-opt" onclick="answer(this,'wrong')"><code>&lt;paragraph&gt;</code></button>
+          <button class="quiz-opt" onclick="answer(this,'wrong')"><code>&lt;t&gt;</code></button>
+          <div class="quiz-feedback" id="fb1"></div>
+        </div>
+        <div class="card" id="q2" style="margin-top:1rem;">
+          <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin:0 0 1rem;">2. ¿Qué parte va dentro de <code>&lt;body&gt;</code>?</p>
+          <button class="quiz-opt" onclick="answer2(this,'wrong')">El título de la pestaña</button>
+          <button class="quiz-opt" onclick="answer2(this,'wrong')">La codificación de caracteres</button>
+          <button class="quiz-opt" onclick="answer2(this,'correct')">Todo el contenido visible de la página</button>
+          <button class="quiz-opt" onclick="answer2(this,'wrong')">Los metadatos SEO</button>
+          <div class="quiz-feedback" id="fb2"></div>
+        </div>
+        <div class="card" id="q3" style="margin-top:1rem;">
+          <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin:0 0 1rem;">3. ¿Cómo se escribe una etiqueta de cierre?</p>
+          <button class="quiz-opt" onclick="answer3(this,'wrong')"><code>&lt;p/&gt;</code></button>
+          <button class="quiz-opt" onclick="answer3(this,'correct')"><code>&lt;/p&gt;</code></button>
+          <button class="quiz-opt" onclick="answer3(this,'wrong')"><code>&lt;end p&gt;</code></button>
+          <button class="quiz-opt" onclick="answer3(this,'wrong')"><code>[/p]</code></button>
+          <div class="quiz-feedback" id="fb3"></div>
+        </div>
+        <button style="margin-top:1.5rem;padding:10px 20px;font-size:13px;border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);background:none;color:var(--color-text-info);cursor:pointer;" onclick="sendPrompt('Quiero seguir con CSS, el siguiente tema')">Siguiente tema: CSS ↗</button>
+      </div>
+    `
+  }
+];
+
+function buildNav() {
+  const nav = document.getElementById('stepNav');
+  const dots = document.getElementById('dots');
+  steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'step-btn' + (i===0?' active':'');
+    b.textContent = s.title;
+    b.onclick = () => goTo(i);
+    nav.appendChild(b);
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' current':'');
+    d.id = 'dot'+i;
+    dots.appendChild(d);
+  });
+  const cont = document.getElementById('steps');
+  steps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'step' + (i===0?' active':'');
+    div.id = 'step'+i;
+    div.innerHTML = s.content();
+    cont.appendChild(div);
+  });
+  runSandbox();
+}
+
+function goTo(i) {
+  document.querySelectorAll('.step').forEach((s,j) => {
+    s.classList.toggle('active', j===i);
+  });
+  document.querySelectorAll('.step-btn').forEach((b,j) => {
+    b.classList.toggle('active', j===i);
+  });
+  document.querySelectorAll('.dot').forEach((d,j) => {
+    d.className = 'dot' + (j<i?' done': j===i?' current':'');
+  });
+  if(i===4) setTimeout(runSandbox,50);
+}
+
+window.showTag = function(i) {
+  const t = window._tags[i];
+  const d = document.getElementById('tagDetail');
+  d.classList.add('show');
+  d.innerHTML = `
+    <div class="label">${t.tag}</div>
+    <p style="font-size:14px;color:var(--color-text-secondary);margin:0 0 .75rem;">${t.desc}</p>
+    <div class="label" style="margin-top:.75rem;">Código</div>
+    <div class="code-block" style="font-size:13px;">${t.ex.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+    <div class="label" style="margin-top:.75rem;">Resultado</div>
+    <div class="preview-box" style="padding:.75rem;">${t.prev}</div>
+  `;
+};
+
+window.runSandbox = function() {
+  const code = document.getElementById('sandboxCode');
+  const preview = document.getElementById('sandboxPreview');
+  if(code && preview) preview.innerHTML = code.value;
+};
+
+const snippets = {
+  lista: `<h2>Mis lenguajes favoritos</h2>\n<ol>\n  <li>HTML — estructura</li>\n  <li>CSS — estilos</li>\n  <li>JavaScript — lógica</li>\n</ol>`,
+  titulos: `<h1>Título h1</h1>\n<h2>Título h2</h2>\n<h3>Título h3</h3>\n<h4>Título h4</h4>\n<h5>Título h5</h5>\n<h6>Título h6</h6>`,
+  texto: `<p>Texto <strong>en negrita</strong> y texto <em>en cursiva</em>.</p>\n<p>También puedes tener <strong><em>negrita y cursiva</em></strong> a la vez.</p>\n<p>Un enlace: <a href="#">haz clic aquí</a></p>`
+};
+
+window.setSnippet = function(key) {
+  const code = document.getElementById('sandboxCode');
+  if(code) { code.value = snippets[key]; runSandbox(); }
+};
+
+function makeAnswerFn(fbId, correctMsg, wrongMsg) {
+  return function(btn, type) {
+    const fb = document.getElementById(fbId);
+    btn.closest('.card').querySelectorAll('.quiz-opt').forEach(b => b.disabled=true);
+    btn.classList.add(type);
+    fb.classList.add('show');
+    if(type==='correct') {
+      fb.style.background='var(--color-background-success)';
+      fb.style.color='var(--color-text-success)';
+      fb.textContent = correctMsg;
+    } else {
+      fb.style.background='var(--color-background-danger)';
+      fb.style.color='var(--color-text-danger)';
+      fb.textContent = wrongMsg;
+    }
+  };
+}
+
+window.answer  = makeAnswerFn('fb1','Correcto. <p> es la etiqueta estándar para párrafos.','Incorrecto. La etiqueta para párrafos es <p>.');
+window.answer2 = makeAnswerFn('fb2','Correcto. El body contiene todo lo que el usuario ve.','Incorrecto. Eso va en <head>. El body tiene el contenido visible.');
+window.answer3 = makeAnswerFn('fb3','Correcto. La barra "/" al inicio indica cierre: </p>.','Incorrecto. Las etiquetas cierran con barra al inicio: </p>.');
+
+buildNav();
+</script>
