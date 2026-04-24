@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML — Referencia Rápida</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222;
+    --border: #2e2e2e;
+    --text: #f0ede8;
+    --muted: #777;
+    --accent: #e8ff3d;
+    --blue: #7eb8ff;
+    --teal: #3dffd0;
+    --coral: #ff7f5e;
+    --amber: #ffca5e;
+    --purple: #c4b5ff;
+    --green: #7dde74;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  /* ── LAYOUT ── */
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 500px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    gap: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--muted); font-weight: 400; }
+  .tag-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* search */
+  .search-wrap { position: relative; flex: 1; max-width: 220px; }
+  .search-wrap svg {
+    position: absolute; left: 9px; top: 50%;
+    transform: translateY(-50%);
+    width: 13px; height: 13px;
+    stroke: var(--muted); fill: none; stroke-width: 2;
+    pointer-events: none;
+  }
+  #search {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px 5px 28px;
+    color: var(--text);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color .15s;
+  }
+  #search::placeholder { color: var(--muted); }
+  #search:focus { border-color: #555; }
+
+  /* ── CATEGORY TABS ── */
+  .cats {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 8px 14px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    transition: color .15s, border-color .15s;
+    margin-bottom: -1px;
+  }
+  .cat-btn:hover { color: var(--text); }
+  .cat-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── TAG LIST ── */
+  .tag-list {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .tag-list::-webkit-scrollbar { width: 4px; }
+  .tag-list::-webkit-scrollbar-track { background: transparent; }
+  .tag-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .tag-row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .12s;
+  }
+  .tag-row:hover { background: var(--surface); }
+  .tag-row.expanded { background: var(--surface); }
+  .tag-row.hidden { display: none; }
+
+  .tag-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tag-short {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tag-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  /* ── EXPANDED DETAIL ── */
+  .tag-detail {
+    display: none;
+    padding: 0 16px 14px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .tag-detail.open { display: block; }
+  .detail-desc {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .detail-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .detail-box-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .detail-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    padding: 8px 10px;
+    color: #ccc;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .detail-preview {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #111;
+    background: #fff;
+    line-height: 1.6;
+    min-height: 36px;
+  }
+  .detail-preview h1 { font-size: 1.2rem; margin: 2px 0; }
+  .detail-preview h2 { font-size: 1rem; margin: 2px 0; }
+  .detail-preview h3 { font-size: .9rem; margin: 2px 0; }
+  .detail-preview p  { margin: 2px 0; }
+  .detail-preview ul, .detail-preview ol { padding-left: 1.2rem; margin: 2px 0; }
+  .detail-preview blockquote { border-left: 3px solid #ccc; padding-left: 8px; color: #666; font-style: italic; margin: 2px 0; }
+  .detail-preview table { border-collapse: collapse; font-size: 11px; }
+  .detail-preview th, .detail-preview td { border: 1px solid #ddd; padding: 2px 6px; }
+  .detail-preview th { background: #f5f5f5; }
+  .detail-preview a { color: #185FA5; }
+
+  /* ── EMPTY STATE ── */
+  .empty {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 13px;
+    gap: 8px;
+  }
+  .empty svg { width: 32px; height: 32px; stroke: var(--border); fill: none; stroke-width: 1.5; }
+  .empty.show { display: flex; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 6px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+  .footer-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: .5px;
+  }
+  .footer-link:hover { text-decoration: underline; }
+
+  /* ── SYNTAX COLORS ── */
+  .c-tag    { color: var(--blue); }
+  .c-attr   { color: var(--amber); }
+  .c-val    { color: var(--green); }
+  .c-comm   { color: #555; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo">&lt;/&gt; HTML <span>Referencia</span></div>
+      <div class="tag-count" id="visibleCount">— etiquetas</div>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Buscar etiqueta..." oninput="filterTags()">
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="cats" id="cats"></div>
+
+  <!-- TAG LIST -->
+  <div class="tag-list" id="tagList">
+    <div class="empty" id="emptyState">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      No se encontraron etiquetas
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-text">HTML5 · Referencia rápida</span>
+    <a class="footer-link" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener">MDN Docs ↗</a>
+  </div>
+
+</div>
+
+<script>
+const TAGS = [
+  // ── ESTRUCTURA ──
+  { cat: 'Estructura', name: '<!DOCTYPE>', color: '#e8ff3d', colorText: '#0f0f0f',
+    short: 'Declara HTML5. Siempre primera línea.',
+    desc: 'Le dice al navegador que el documento usa HTML5 moderno. Sin esto, el navegador entra en modo de compatibilidad antiguo.',
+    code: '<!DOCTYPE html>\n<html lang="es">\n  ...\n</html>',
+    prev: '<code style="font-size:11px"><!DOCTYPE html></code> siempre primera línea' },
+  { cat: 'Estructura', name: '<html>', color: '#e8ff3d', colorText: '#0f0f0f',
+    short: 'Raíz del documento. Atributo lang.',
+    desc: 'Elemento raíz que envuelve todo el documento. El atributo lang es importante para accesibilidad y SEO.',
+    code: '<html lang="es">\n  <head>...</head>\n  <body>...</body>\n</html>',
+    prev: 'Raíz de todo el documento HTML' },
+  { cat: 'Estructura', name: '<head>', color: '#e8ff3d', colorText: '#0f0f0f',
+    short: 'Metadatos invisibles: título, CSS, charset.',
+    desc: 'Contiene información sobre la página que no se muestra directamente: título, codificación, estilos, scripts, metadatos SEO.',
+    code: '<head>\n  <meta charset="UTF-8">\n  <title>Mi página</title>\n  <link rel="stylesheet" href="style.css">\n</head>',
+    prev: 'Invisible para el usuario. Contiene metadatos.' },
+  { cat: 'Estructura', name: '<body>', color: '#e8ff3d', colorText: '#0f0f0f',
+    short: 'Todo el contenido visible de la página.',
+    desc: 'Contiene todo el contenido visible: textos, imágenes, botones, formularios. Solo debe haber uno por documento.',
+    code: '<body>\n  <h1>Hola Mundo</h1>\n  <p>Contenido visible aquí</p>\n</body>',
+    prev: '<strong>Todo lo visible va aquí dentro</strong>' },
+  { cat: 'Estructura', name: '<header>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Encabezado del sitio o sección.',
+    desc: 'Encabezado introductorio. Puede contener logo, título y navegación. Puede haber varios en la página (uno global, uno por article).',
+    code: '<header>\n  <h1>Mi Sitio</h1>\n  <nav>...menú...</nav>\n</header>',
+    prev: '<strong>Mi Sitio</strong> — [menú de nav]' },
+  { cat: 'Estructura', name: '<nav>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Menú de navegación principal.',
+    desc: 'Define bloques de enlaces de navegación. Solo para los menús principales. Mejora la accesibilidad para lectores de pantalla.',
+    code: '<nav>\n  <a href="/">Inicio</a>\n  <a href="/blog">Blog</a>\n</nav>',
+    prev: '<a href="#" style="color:#185FA5;margin-right:12px">Inicio</a><a href="#" style="color:#185FA5">Blog</a>' },
+  { cat: 'Estructura', name: '<main>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Contenido principal único. Solo uno por página.',
+    desc: 'Contenido principal y único del documento. Solo debe haber uno. Los motores de búsqueda lo identifican como el contenido relevante.',
+    code: '<main>\n  <h1>Artículo principal</h1>\n  <p>Contenido central...</p>\n</main>',
+    prev: 'Zona de contenido principal (único por página)' },
+  { cat: 'Estructura', name: '<article>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Contenido independiente: post, noticia, producto.',
+    desc: 'Contenido autocontenido que tendría sentido por sí solo fuera del contexto. Ideal para posts, noticias, tarjetas de producto.',
+    code: '<article>\n  <h2>Post del blog</h2>\n  <p>Contenido...</p>\n</article>',
+    prev: '<strong>Post del blog</strong><br><small>Contenido independiente</small>' },
+  { cat: 'Estructura', name: '<section>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Agrupa contenido temático. Siempre con heading.',
+    desc: 'Agrupa contenido temáticamente relacionado. Siempre debe tener un encabezado (h2, h3...) que lo identifique.',
+    code: '<section>\n  <h2>Sobre nosotros</h2>\n  <p>Somos una empresa...</p>\n</section>',
+    prev: '<strong>Sobre nosotros</strong><br><small>Somos una empresa...</small>' },
+  { cat: 'Estructura', name: '<aside>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Contenido secundario: sidebar, relacionados.',
+    desc: 'Contenido relacionado pero complementario. Para sidebars, publicidades, artículos relacionados o notas al margen.',
+    code: '<aside>\n  <h3>Relacionados</h3>\n  <ul><li><a href="#">Artículo</a></li></ul>\n</aside>',
+    prev: '<strong>Relacionados</strong><br><small>• Artículo relacionado</small>' },
+  { cat: 'Estructura', name: '<footer>', color: '#7eb8ff', colorText: '#0f0f0f',
+    short: 'Pie de página: copyright, contacto.',
+    desc: 'Pie de página del documento o sección. Típicamente contiene copyright, links de contacto y mapa del sitio.',
+    code: '<footer>\n  <p>&copy; 2024 Mi Empresa</p>\n</footer>',
+    prev: '© 2024 Mi Empresa' },
+  { cat: 'Estructura', name: '<div>', color: '#888', colorText: '#fff',
+    short: 'Contenedor bloque genérico. Solo con CSS/JS.',
+    desc: 'Contenedor de bloque sin semántica propia. Usar solo cuando ninguna etiqueta semántica aplique. El caballo de batalla del layout con CSS.',
+    code: '<div class="tarjeta">\n  <h2>Título</h2>\n  <p>Contenido</p>\n</div>',
+    prev: '<div style="border:1px dashed #bbb;padding:6px;border-radius:4px"><strong>Título</strong><br>Contenido</div>' },
+  { cat: 'Estructura', name: '<span>', color: '#888', colorText: '#fff',
+    short: 'Contenedor en línea genérico para estilos.',
+    desc: 'Contenedor inline sin semántica. Para aplicar estilos CSS a fragmentos de texto sin afectar el flujo del documento.',
+    code: 'Texto con <span style="color:red">parte roja</span>.',
+    prev: 'Texto con <span style="color:red">parte roja</span>.' },
+
+  // ── TEXTO ──
+  { cat: 'Texto', name: '<h1>–<h6>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Encabezados del más (h1) al menos (h6) importante.',
+    desc: 'Encabezados jerárquicos. Solo un h1 por página (es el título principal y clave para SEO). Los demás pueden repetirse.',
+    code: '<h1>Título principal</h1>\n<h2>Sección</h2>\n<h3>Subsección</h3>',
+    prev: '<h1 style="font-size:1.3rem;margin:1px 0">Título principal</h1><h2 style="font-size:1rem;margin:1px 0">Sección</h2><h3 style="font-size:.85rem;margin:1px 0">Subsección</h3>' },
+  { cat: 'Texto', name: '<p>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Párrafo. Elemento de bloque con margen vertical.',
+    desc: 'Define un párrafo. Es un elemento de bloque — ocupa su propia línea y tiene margen superior e inferior por defecto.',
+    code: '<p>Primer párrafo de texto.</p>\n<p>Segundo párrafo separado.</p>',
+    prev: '<p style="margin:2px 0">Primer párrafo.</p><p style="margin:2px 0">Segundo párrafo.</p>' },
+  { cat: 'Texto', name: '<strong>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Texto importante en negrita. Semántico.',
+    desc: 'Indica importancia semántica. Los lectores de pantalla le dan énfasis de voz. Diferente de <b> que solo es visual.',
+    code: 'El precio es <strong>$99</strong> al mes.',
+    prev: 'El precio es <strong>$99</strong> al mes.' },
+  { cat: 'Texto', name: '<em>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Énfasis en cursiva. Semántico.',
+    desc: 'Énfasis semántico en cursiva. Los lectores de pantalla cambian la entonación. Diferente de <i> que es solo estilo.',
+    code: 'Debes <em>siempre</em> cerrar etiquetas.',
+    prev: 'Debes <em>siempre</em> cerrar etiquetas.' },
+  { cat: 'Texto', name: '<mark>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Resaltado fluorescente. Para búsquedas.',
+    desc: 'Resalta texto como marcador fluorescente. Indica relevancia en el contexto actual, útil para resultados de búsqueda.',
+    code: 'Resultado: <mark>HTML semántico</mark>',
+    prev: 'Resultado: <mark>HTML semántico</mark>' },
+  { cat: 'Texto', name: '<blockquote>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Cita larga de otra fuente.',
+    desc: 'Cita larga de otra fuente. El atributo cite acepta la URL. El navegador aplica sangría por defecto.',
+    code: '<blockquote cite="https://fuente.com">\n  "La web es para todos."\n</blockquote>',
+    prev: '<blockquote style="border-left:3px solid #aaa;padding-left:8px;color:#555;font-style:italic;margin:2px 0">"La web es para todos."</blockquote>' },
+  { cat: 'Texto', name: '<code>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Fragmento de código. Monoespaciado.',
+    desc: 'Muestra fragmentos de código fuente en fuente monoespaciada. Para bloques multi-línea, envolver en <pre>.',
+    code: 'Usa <code>console.log()</code> para depurar.',
+    prev: 'Usa <code>console.log()</code> para depurar.' },
+  { cat: 'Texto', name: '<br>', color: '#888', colorText: '#fff',
+    short: 'Salto de línea. Sin etiqueta de cierre.',
+    desc: 'Salto de línea forzado. No tiene cierre. Usar con moderación — para separar párrafos es mejor usar etiquetas <p>.',
+    code: 'Línea uno<br>\nLínea dos<br>\nLínea tres',
+    prev: 'Línea uno<br>Línea dos<br>Línea tres' },
+  { cat: 'Texto', name: '<hr>', color: '#888', colorText: '#fff',
+    short: 'Línea horizontal divisoria temática.',
+    desc: 'Ruptura temática. Representa un cambio de tema. Sin cierre. Estilizable con CSS border.',
+    code: '<p>Sección uno</p>\n<hr>\n<p>Sección dos</p>',
+    prev: '<p style="margin:2px 0">Sección uno</p><hr style="border:none;border-top:1px solid #ddd;margin:4px 0"><p style="margin:2px 0">Sección dos</p>' },
+  { cat: 'Texto', name: '<abbr>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Abreviatura con tooltip de expansión.',
+    desc: 'Define una abreviatura. El atributo title muestra el texto completo al pasar el cursor. Mejora accesibilidad.',
+    code: '<abbr title="HyperText Markup Language">HTML</abbr>',
+    prev: '<abbr title="HyperText Markup Language" style="border-bottom:1px dotted #555;cursor:help">HTML</abbr> (pasa el cursor)' },
+  { cat: 'Texto', name: '<time>', color: '#ff7f5e', colorText: '#0f0f0f',
+    short: 'Fecha u hora semántica para máquinas.',
+    desc: 'Fecha u hora legible por máquinas. El atributo datetime usa formato ISO. Importante para SEO y calendarios.',
+    code: '<time datetime="2024-01-15">15 enero 2024</time>',
+    prev: '<time datetime="2024-01-15">15 enero 2024</time>' },
+  { cat: 'Texto', name: '<details>', color: '#c4b5ff', colorText: '#0f0f0f',
+    short: 'Acordeón nativo sin JavaScript.',
+    desc: 'Acordeón nativo de HTML. Contiene un <summary> como título visible y el resto como contenido colapsable. Sin JS.',
+    code: '<details>\n  <summary>¿Qué es HTML?</summary>\n  <p>Lenguaje de marcado web.</p>\n</details>',
+    prev: '<details><summary>¿Qué es HTML?</summary><p style="margin:4px 0;font-size:12px">Lenguaje de marcado web.</p></details>' },
+
+  // ── ENLACES & MEDIA ──
+  { cat: 'Media', name: '<a>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Hipervínculo. href define el destino.',
+    desc: 'Hipervínculo. href acepta URLs, anclas (#id), mailto: y tel:. target="_blank" abre en nueva pestaña (usar con rel="noopener").',
+    code: '<a href="https://google.com" target="_blank"\n   rel="noopener noreferrer">Google</a>\n<a href="#seccion">Ir a sección</a>\n<a href="mailto:yo@mail.com">Email</a>',
+    prev: '<a href="#" style="color:#185FA5">Google ↗</a> · <a href="#" style="color:#185FA5">#sección</a> · <a href="#" style="color:#185FA5">Email</a>' },
+  { cat: 'Media', name: '<img>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Imagen. alt obligatorio. loading="lazy".',
+    desc: 'Inserta una imagen. No tiene cierre. alt es obligatorio para accesibilidad y SEO. loading="lazy" mejora el rendimiento.',
+    code: '<img\n  src="foto.jpg"\n  alt="Descripción clara"\n  width="800"\n  height="600"\n  loading="lazy"\n>',
+    prev: '<div style="background:#eee;border-radius:4px;padding:8px;text-align:center;font-size:11px;color:#888">[foto.jpg · 800×600]</div>' },
+  { cat: 'Media', name: '<video>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Video HTML5. Múltiples formats con source.',
+    desc: 'Reproduce videos. Admite múltiples formatos con <source>. controls muestra los controles nativos. poster pone imagen de portada.',
+    code: '<video controls poster="thumb.jpg"\n       width="640" height="360">\n  <source src="v.webm" type="video/webm">\n  <source src="v.mp4"  type="video/mp4">\n</video>',
+    prev: '<div style="background:#111;border-radius:4px;padding:8px;text-align:center;font-size:11px;color:#777">▶ video.mp4</div>' },
+  { cat: 'Media', name: '<audio>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Audio HTML5. Formatos: mp3, ogg.',
+    desc: 'Reproduce audio. Admite múltiples formatos. mp3 tiene la mayor compatibilidad. preload="none" mejora el rendimiento inicial.',
+    code: '<audio controls>\n  <source src="audio.mp3" type="audio/mpeg">\n  <source src="audio.ogg" type="audio/ogg">\n</audio>',
+    prev: '<div style="background:#f5f5f5;border-radius:4px;padding:6px;font-size:11px;color:#555">♪ audio.mp3</div>' },
+  { cat: 'Media', name: '<iframe>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Embebe otra página: mapas, videos, widgets.',
+    desc: 'Embebe otro documento HTML dentro de la página. Útil para mapas de Google, videos de YouTube y widgets externos.',
+    code: '<iframe\n  src="https://youtube.com/embed/ID"\n  width="560" height="315"\n  title="Video"\n  allowfullscreen\n></iframe>',
+    prev: '<div style="background:#eee;border-radius:4px;padding:8px;text-align:center;font-size:11px;color:#888">[iframe: youtube.com/embed/...]</div>' },
+  { cat: 'Media', name: '<figure>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Contenido visual con pie de foto.',
+    desc: 'Envuelve contenido visual (imagen, video, diagrama) con su pie de foto. <figcaption> es el pie descriptivo.',
+    code: '<figure>\n  <img src="grafica.png" alt="Ventas Q1">\n  <figcaption>Ventas primer trimestre 2024</figcaption>\n</figure>',
+    prev: '<figure style="margin:0"><div style="background:#eee;border-radius:4px;padding:6px;text-align:center;font-size:11px;color:#888">[grafica.png]</div><figcaption style="font-size:11px;color:#666;text-align:center;margin-top:3px">Ventas primer trimestre 2024</figcaption></figure>' },
+  { cat: 'Media', name: '<svg>', color: '#3dffd0', colorText: '#0f0f0f',
+    short: 'Gráficos vectoriales escalables embebidos.',
+    desc: 'Gráficos vectoriales directamente en el HTML. Escalables sin pérdida de calidad. Animables con CSS y JS.',
+    code: '<svg viewBox="0 0 100 100"\n     xmlns="http://www.w3.org/2000/svg">\n  <circle cx="50" cy="50" r="40"\n          fill="#185FA5"/>\n</svg>',
+    prev: '<svg viewBox="0 0 100 40" style="height:36px"><circle cx="20" cy="20" r="16" fill="#185FA5"/><rect x="50" y="4" width="40" height="16" rx="3" fill="#3dffd0"/></svg>' },
+
+  // ── LISTAS ──
+  { cat: 'Listas', name: '<ul>', color: '#ffca5e', colorText: '#0f0f0f',
+    short: 'Lista desordenada con viñetas.',
+    desc: 'Lista sin orden específico. Muestra viñetas por defecto. El tipo de viñeta es configurable con CSS list-style-type.',
+    code: '<ul>\n  <li>HTML — estructura</li>\n  <li>CSS — estilos</li>\n  <li>JavaScript — lógica</li>\n</ul>',
+    prev: '<ul style="margin:2px 0;padding-left:1.2rem;font-size:12px"><li>HTML — estructura</li><li>CSS — estilos</li><li>JavaScript — lógica</li></ul>' },
+  { cat: 'Listas', name: '<ol>', color: '#ffca5e', colorText: '#0f0f0f',
+    short: 'Lista ordenada numerada. type, start.',
+    desc: 'Lista con numeración cuando el orden importa. type cambia el estilo (1,a,A,i,I). start define el número inicial.',
+    code: '<ol type="A" start="1">\n  <li>Primer paso</li>\n  <li>Segundo paso</li>\n  <li>Tercer paso</li>\n</ol>',
+    prev: '<ol style="margin:2px 0;padding-left:1.2rem;font-size:12px;list-style-type:upper-alpha"><li>Primer paso</li><li>Segundo paso</li><li>Tercer paso</li></ol>' },
+  { cat: 'Listas', name: '<dl>', color: '#ffca5e', colorText: '#0f0f0f',
+    short: 'Lista de definiciones: término + descripción.',
+    desc: 'Lista de definiciones: <dt> es el término y <dd> es la descripción. Ideal para glosarios y metadatos.',
+    code: '<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado web</dd>\n  <dt>CSS</dt>\n  <dd>Hojas de estilo</dd>\n</dl>',
+    prev: '<dl style="font-size:12px"><dt style="font-weight:bold">HTML</dt><dd style="margin-left:1rem;color:#555">Lenguaje de marcado web</dd><dt style="font-weight:bold">CSS</dt><dd style="margin-left:1rem;color:#555">Hojas de estilo</dd></dl>' },
+
+  // ── TABLAS ──
+  { cat: 'Tablas', name: '<table>', color: '#c4b5ff', colorText: '#0f0f0f',
+    short: 'Tabla de datos. thead, tbody, tfoot.',
+    desc: 'Para datos tabulares. Siempre usar thead, tbody y tfoot. Nunca para layouts. colspan/rowspan fusionan celdas.',
+    code: '<table>\n  <thead>\n    <tr><th>Nombre</th><th>Precio</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Prod A</td><td>$50</td></tr>\n  </tbody>\n</table>',
+    prev: '<table style="border-collapse:collapse;font-size:11px"><thead><tr><th style="border:1px solid #ddd;padding:3px 8px;background:#f5f5f5">Nombre</th><th style="border:1px solid #ddd;padding:3px 8px;background:#f5f5f5">Precio</th></tr></thead><tbody><tr><td style="border:1px solid #ddd;padding:3px 8px">Prod A</td><td style="border:1px solid #ddd;padding:3px 8px">$50</td></tr></tbody></table>' },
+  { cat: 'Tablas', name: '<tr>, <th>, <td>', color: '#c4b5ff', colorText: '#0f0f0f',
+    short: 'Fila, encabezado de celda, celda de datos.',
+    desc: '<tr> es una fila. <th> es celda de encabezado (negrita, centrada). <td> es celda de datos. scope="col/row" mejora accesibilidad.',
+    code: '<tr>\n  <th scope="col">Producto</th>\n  <td>Laptop Pro</td>\n  <td colspan="2">En oferta</td>\n</tr>',
+    prev: '<table style="border-collapse:collapse;font-size:11px"><tr><th style="border:1px solid #ddd;padding:3px 8px;background:#f5f5f5">Producto</th><td style="border:1px solid #ddd;padding:3px 8px">Laptop Pro</td><td style="border:1px solid #ddd;padding:3px 8px" colspan="1">En oferta</td></tr></table>' },
+
+  // ── FORMULARIOS ──
+  { cat: 'Formularios', name: '<form>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Contenedor. action destino, method GET/POST.',
+    desc: 'Contenedor de formulario. action define dónde se envían los datos. method: GET (visible en URL) o POST (datos ocultos).',
+    code: '<form action="/enviar" method="post">\n  <label for="n">Nombre:</label>\n  <input type="text" id="n" name="n">\n  <button type="submit">Enviar</button>\n</form>',
+    prev: '<form style="font-size:12px"><label>Nombre: </label><input type="text" placeholder="Tu nombre" style="border:1px solid #ddd;padding:3px 6px;border-radius:3px;font-size:11px"> <button style="background:#185FA5;color:#fff;border:none;padding:3px 8px;border-radius:3px;font-size:11px">Enviar</button></form>' },
+  { cat: 'Formularios', name: '<input>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Campo entrada. +20 tipos: text, email, date…',
+    desc: 'Campo de entrada de datos. Sin etiqueta de cierre. El atributo type define el comportamiento. Más de 20 tipos disponibles.',
+    code: '<input type="text"     placeholder="Nombre">\n<input type="email"    placeholder="Email">\n<input type="password">\n<input type="number"   min="1" max="100">\n<input type="date">\n<input type="checkbox" checked>\n<input type="color"    value="#185FA5">',
+    prev: '<div style="display:flex;flex-direction:column;gap:4px"><input type="text" placeholder="text" style="border:1px solid #ddd;padding:3px 6px;border-radius:3px;font-size:11px;width:140px"><input type="date" style="border:1px solid #ddd;padding:3px 6px;border-radius:3px;font-size:11px;width:140px"><div style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked><label style="font-size:11px">checkbox</label><input type="color" value="#185FA5" style="width:32px;height:20px;border:none;padding:0;cursor:pointer"></div></div>' },
+  { cat: 'Formularios', name: '<label>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Etiqueta accesible. for vincula al input.',
+    desc: 'Etiqueta accesible para campos de formulario. El atributo for debe coincidir con el id del input. Clic en label activa el campo.',
+    code: '<label for="email">Correo electrónico</label>\n<input type="email" id="email" name="email">',
+    prev: '<label for="em" style="font-size:12px;font-weight:500;display:block;margin-bottom:2px">Correo electrónico</label><input type="email" id="em" placeholder="correo@mail.com" style="border:1px solid #ddd;padding:3px 6px;border-radius:3px;font-size:11px">' },
+  { cat: 'Formularios', name: '<select>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Menú desplegable. Opciones con optgroup.',
+    desc: 'Menú desplegable. Contiene <option> y <optgroup> para agrupar. multiple permite selección múltiple.',
+    code: '<select name="pais">\n  <optgroup label="Latam">\n    <option value="co">Colombia</option>\n    <option value="mx">México</option>\n  </optgroup>\n</select>',
+    prev: '<select style="border:1px solid #ddd;padding:3px 6px;border-radius:3px;font-size:11px"><optgroup label="Latam"><option>Colombia</option><option>México</option></optgroup></select>' },
+  { cat: 'Formularios', name: '<textarea>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Texto multilínea. rows y cols definen tamaño.',
+    desc: 'Campo de texto de múltiples líneas. A diferencia de input, tiene contenido y etiqueta de cierre. rows y cols definen tamaño inicial.',
+    code: '<textarea\n  name="mensaje"\n  rows="4"\n  placeholder="Tu mensaje..."\n  maxlength="500"\n></textarea>',
+    prev: '<textarea rows="3" placeholder="Tu mensaje..." style="border:1px solid #ddd;padding:4px 6px;border-radius:3px;font-size:11px;width:100%;resize:vertical"></textarea>' },
+  { cat: 'Formularios', name: '<button>', color: '#7dde74', colorText: '#0f0f0f',
+    short: 'Botón. type: submit, reset, button.',
+    desc: 'Botón interactivo. type="submit" envía el formulario, type="reset" limpia, type="button" para JS. Más flexible que input[type=button].',
+    code: '<button type="submit">Enviar</button>\n<button type="reset">Limpiar</button>\n<button type="button" onclick="alerta()">Acción JS</button>',
+    prev: '<div style="display:flex;gap:6px"><button style="background:#185FA5;color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:11px;cursor:pointer">Enviar</button><button style="background:#eee;border:1px solid #ddd;padding:4px 10px;border-radius:3px;font-size:11px;cursor:pointer">Limpiar</button></div>' },
+];
+
+const CATS = ['Todo', ...new Set(TAGS.map(t => t.cat))];
+let activeCat = 'Todo';
+let searchQuery = '';
+let openIdx = null;
+
+function init() {
+  // build category tabs
+  const catsEl = document.getElementById('cats');
+  CATS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+    const count = c === 'Todo' ? TAGS.length : TAGS.filter(t => t.cat === c).length;
+    btn.textContent = c + ' (' + count + ')';
+    btn.onclick = () => { activeCat = c; document.querySelectorAll('.cat-btn').forEach((b,i) => b.classList.toggle('active', CATS[i] === c)); renderList(); };
+    catsEl.appendChild(btn);
+  });
+  renderList();
+}
+
+function filterTags() {
+  searchQuery = document.getElementById('search').value.toLowerCase();
+  renderList();
+}
+
+function renderList() {
+  const list = document.getElementById('tagList');
+  const empty = document.getElementById('emptyState');
+  // remove old rows
+  list.querySelectorAll('.tag-row, .tag-detail').forEach(el => el.remove());
+
+  const filtered = TAGS.filter((t, i) => {
+    const matchCat = activeCat === 'Todo' || t.cat === activeCat;
+    const matchQ = !searchQuery || t.name.toLowerCase().includes(searchQuery) || t.short.toLowerCase().includes(searchQuery) || t.cat.toLowerCase().includes(searchQuery);
+    return matchCat && matchQ;
+  });
+
+  document.getElementById('visibleCount').textContent = filtered.length + ' etiquetas';
+
+  if (filtered.length === 0) { empty.classList.add('show'); return; }
+  empty.classList.remove('show');
+
+  filtered.forEach((tag, fi) => {
+    const realIdx = TAGS.indexOf(tag);
+
+    const row = document.createElement('div');
+    row.className = 'tag-row';
+    row.id = 'row-' + realIdx;
+    row.innerHTML = `
+      <div class="tag-name" style="color:${tag.color}">${escHtml(tag.name)}</div>
+      <div class="tag-short">${escHtml(tag.short)}</div>
+      <div class="tag-badge" style="background:${tag.color}22;color:${tag.color};border:1px solid ${tag.color}44">${tag.cat}</div>
+    `;
+    row.onclick = () => toggleDetail(realIdx);
+    list.appendChild(row);
+
+    const codeHtml = escHtml(tag.code);
+    const detail = document.createElement('div');
+    detail.className = 'tag-detail';
+    detail.id = 'detail-' + realIdx;
+    detail.innerHTML = `
+      <p class="detail-desc">${tag.desc}</p>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <div class="detail-box-header">código</div>
+          <div class="detail-code">${codeHtml}</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-box-header">resultado</div>
+          <div class="detail-preview">${tag.prev}</div>
+        </div>
+      </div>
+    `;
+    list.appendChild(detail);
+  });
+}
+
+function toggleDetail(idx) {
+  const row = document.getElementById('row-' + idx);
+  const detail = document.getElementById('detail-' + idx);
+  const isOpen = detail.classList.contains('open');
+
+  // close all
+  document.querySelectorAll('.tag-detail.open').forEach(d => d.classList.remove('open'));
+  document.querySelectorAll('.tag-row.expanded').forEach(r => r.classList.remove('expanded'));
+
+  if (!isOpen) {
+    detail.classList.add('open');
+    row.classList.add('expanded');
+    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+init();
+</script>
+</body>
+</html>
