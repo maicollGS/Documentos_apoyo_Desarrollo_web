@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen Semana 3 — Programadores para la Paz</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --s1:#111118;
+  --s2:#16161f;
+  --s3:#1c1c28;
+  --border:#252535;
+  --text:#eeeaf8;
+  --muted:#7770a0;
+  --accent:#a78bfa;
+  --accent2:#34d399;
+  --accent3:#fb923c;
+  --accent4:#60a5fa;
+  --accent5:#f472b6;
+  --yellow:#fbbf24;
+}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#0f0a2e 0%,#0a1628 50%,#0f1a0f 100%);
+  padding:2rem 1.5rem 1.5rem;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(167,139,250,.12) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(52,211,153,.08) 0%,transparent 50%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Space Mono',monospace;font-size:10px;
+  color:var(--accent);background:rgba(167,139,250,.1);
+  border:1px solid rgba(167,139,250,.25);
+  padding:4px 12px;border-radius:20px;letter-spacing:.05em;
+  margin-bottom:1rem;position:relative;
+}
+.hero-badge::before{content:'●';font-size:7px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(1.3rem,4vw,2rem);font-weight:600;
+  line-height:1.2;position:relative;margin-bottom:.5rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:13px;color:var(--muted);position:relative;max-width:500px}
+.hero-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem;position:relative}
+.chip{
+  font-size:11px;padding:3px 10px;border-radius:20px;
+  font-weight:500;border:1px solid;white-space:nowrap;
+}
+.chip-v{color:var(--accent);border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)}
+.chip-g{color:var(--accent2);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08)}
+.chip-b{color:var(--accent4);border-color:rgba(96,165,250,.3);background:rgba(96,165,250,.08)}
+.chip-o{color:var(--accent3);border-color:rgba(251,146,60,.3);background:rgba(251,146,60,.08)}
+
+/* ── SECTIONS ── */
+.content{padding:1.25rem}
+.section{margin-bottom:1.5rem}
+.sec-label{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.75rem;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── ANALOGY CARD ── */
+.analogy-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;
+  align-items:start;margin-bottom:.75rem;
+}
+.analogy-icon{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.analogy-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.analogy-text{font-size:12px;color:var(--muted);line-height:1.6}
+.analogy-quote{
+  font-size:12px;color:var(--accent);
+  border-left:2px solid var(--accent);
+  padding-left:.75rem;margin-top:.75rem;
+  font-style:italic;line-height:1.5;
+}
+
+/* ── CONCEPT FLOW ── */
+.flow-row{
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;padding:.75rem 0;
+  scrollbar-width:none;
+}
+.flow-row::-webkit-scrollbar{display:none}
+.flow-node{flex-shrink:0;text-align:center;min-width:90px}
+.flow-box{
+  padding:.5rem .75rem;border-radius:8px;
+  font-size:11px;font-weight:500;line-height:1.3;
+  white-space:nowrap;
+}
+.flow-arrow{color:var(--muted);font-size:16px;padding:0 4px;flex-shrink:0}
+.flow-sub{font-size:10px;color:var(--muted);margin-top:3px;font-family:'Space Mono',monospace}
+
+/* ── CODE BLOCK ── */
+.code-block{
+  background:#050508;border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin:.75rem 0;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 14px;background:var(--s1);border-bottom:1px solid var(--border);
+}
+.code-lang{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent4);letter-spacing:.05em;text-transform:uppercase}
+.code-file{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
+pre{
+  padding:.9rem 1rem;font-family:'Space Mono',monospace;
+  font-size:12px;line-height:1.8;overflow-x:auto;white-space:pre;
+}
+.kw{color:#c084fc}.fn{color:#34d399}.str{color:#fb923c}
+.cm{color:#3d3d5c;font-style:italic}.param{color:#60a5fa}
+.bool-t{color:#34d399}.bool-f{color:#f87171}
+.op{color:#e879f9}.ret{color:#fbbf24}
+
+/* ── 4 IDEAS GRID ── */
+.ideas-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.75rem}
+.idea-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem;
+}
+.idea-icon{font-size:20px;margin-bottom:.4rem}
+.idea-num{
+  font-family:'Space Mono',monospace;font-size:9px;
+  color:var(--muted);letter-spacing:.05em;margin-bottom:3px;
+}
+.idea-title{font-size:12px;font-weight:600;margin-bottom:3px;line-height:1.3}
+.idea-text{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ── GIT STEPS ── */
+.git-steps{display:flex;flex-direction:column;gap:0}
+.git-step{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:.7rem 0;border-bottom:1px solid var(--border);
+}
+.git-step:last-child{border-bottom:none}
+.git-dot{
+  width:28px;height:28px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.git-cmd{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent2);margin-bottom:2px}
+.git-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── CHECKLIST ── */
+.checklist{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.check-header{
+  padding:.75rem 1rem;background:var(--s2);
+  border-bottom:1px solid var(--border);
+  font-family:'Space Mono',monospace;font-size:10px;
+  color:var(--accent2);letter-spacing:.05em;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:.65rem 1rem;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+}
+.check-item:last-child{border-bottom:none}
+.check-item:hover{background:var(--s2)}
+.check-box{
+  width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;transition:all .15s;
+}
+.check-box.done{background:var(--accent2);border-color:var(--accent2)}
+.check-box.done::after{content:'✓';font-size:10px;color:#000;font-weight:700}
+.check-text{font-size:12px;color:var(--text);line-height:1.5;flex:1}
+.check-text.done{text-decoration:line-through;color:var(--muted)}
+
+/* ── DOCUMENTAL ── */
+.doc-card{
+  background:linear-gradient(135deg,#1a0a0a,#0a0a1a);
+  border:1px solid #3d1515;border-radius:10px;
+  padding:1rem;display:flex;gap:12px;align-items:center;
+}
+.doc-thumb{
+  width:56px;height:56px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,#7f1d1d,#1e1b4b);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.doc-title{font-size:13px;font-weight:600;color:#fca5a5;margin-bottom:3px}
+.doc-sub{font-size:11px;color:#9ca3af;line-height:1.5}
+.doc-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;color:#f87171;background:rgba(248,113,113,.1);
+  border:1px solid rgba(248,113,113,.2);padding:2px 8px;
+  border-radius:20px;margin-top:6px;
+}
+
+/* ── PRÓXIMOS PASOS ── */
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.next-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem;
+}
+.next-icon{font-size:20px;margin-bottom:.4rem}
+.next-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.next-title{font-size:12px;font-weight:600;margin-bottom:4px}
+.next-text{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ── FOOTER ── */
+.footer{
+  padding:.85rem 1.25rem;border-top:1px solid var(--border);
+  background:var(--s1);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Space Mono',monospace;font-size:10px;
+}
+.footer-left{color:var(--muted)}
+.footer-right{color:var(--accent);opacity:.7}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box{
+  background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(52,211,153,.06));
+  border:1px solid rgba(167,139,250,.2);
+  border-radius:10px;padding:1rem;margin:.75rem 0;
+}
+.hl-title{font-size:13px;font-weight:600;margin-bottom:.5rem;color:var(--accent)}
+.hl-text{font-size:12px;color:#c4bef0;line-height:1.6}
+
+/* TAB NAV */
+.tabs{display:flex;gap:0;background:var(--s1);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  font-family:'Space Mono',monospace;font-size:10px;
+  padding:10px 14px;background:none;border:none;
+  color:var(--muted);cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all .15s;
+  letter-spacing:.03em;text-transform:uppercase;margin-bottom:-1px;
+}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+.app{display:flex;flex-direction:column;min-height:100vh}
+.scrollable{flex:1;overflow-y:auto}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Program Paz · Semana 3</div>
+  <h1>Funciones: <em>Construir Democracia</em><br>con Código</h1>
+  <p class="hero-sub">Procesos claros y repetibles como base de la confianza digital y la participación comunitaria.</p>
+  <div class="hero-chips">
+    <span class="chip chip-v">JavaScript</span>
+    <span class="chip chip-g">Funciones</span>
+    <span class="chip chip-b">Git + GitHub</span>
+    <span class="chip chip-o">Democracia Digital</span>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tabs">
+  <button class="tab active" onclick="goTab(0)">📖 Resumen</button>
+  <button class="tab" onclick="goTab(1)">💡 Conceptos</button>
+  <button class="tab" onclick="goTab(2)">&lt;/&gt; Código</button>
+  <button class="tab" onclick="goTab(3)">🔧 Git</button>
+  <button class="tab" onclick="goTab(4)">✅ Cierre</button>
+</div>
+
+<div class="scrollable">
+<div class="content">
+
+<!-- ══════════════════════════════════════
+     TAB 0 — RESUMEN
+══════════════════════════════════════ -->
+<div class="tab-pane active" id="pane0">
+
+  <div class="section">
+    <div class="sec-label">La analogía central</div>
+
+    <div class="analogy-card">
+      <div class="analogy-icon" style="background:rgba(96,165,250,.1)">💧</div>
+      <div>
+        <div class="analogy-title">El Filtro de Agua Comunitario</div>
+        <div class="analogy-text">Una comunidad tenía un filtro de agua compartido. Sin un proceso claro de uso, el agua se contaminó y surgieron conflictos. El problema no era la mala voluntad — era la <strong>ausencia de reglas claras y repetibles</strong>.</div>
+        <div class="analogy-quote">"Lo mismo pasa en las comunidades digitales: sin procesos claros, se propaga información falsa y la gente deja de participar."</div>
+      </div>
+    </div>
+
+    <div class="analogy-card">
+      <div class="analogy-icon" style="background:rgba(251,146,60,.1)">🍹</div>
+      <div>
+        <div class="analogy-title">La Licuadora (Funciones con Parámetros)</div>
+        <div class="analogy-text">Una función es como una licuadora: necesita ingredientes (parámetros) para producir un resultado. Sin ingredientes, la máquina no puede trabajar. Los parámetros hacen que las funciones sean <strong>flexibles e inteligentes</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Flujo de la sesión</div>
+    <div class="flow-row">
+      <div class="flow-node">
+        <div class="flow-box" style="background:rgba(167,139,250,.12);color:#c4b5fd;border:1px solid rgba(167,139,250,.2)">Semana 1<br>Ciudadanía</div>
+        <div class="flow-sub">verificar</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-box" style="background:rgba(96,165,250,.12);color:#93c5fd;border:1px solid rgba(96,165,250,.2)">Semana 2<br>Formularios</div>
+        <div class="flow-sub">datos claros</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-box" style="background:rgba(52,211,153,.12);color:#6ee7b7;border:1px solid rgba(52,211,153,.2)">Semana 3<br>Funciones</div>
+        <div class="flow-sub">procesos</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-box" style="background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.2)">Democracia<br>con Código</div>
+        <div class="flow-sub">impacto</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Documental recomendado</div>
+    <div class="doc-card">
+      <div class="doc-thumb">🎬</div>
+      <div>
+        <div class="doc-title">El Gran Hackeo</div>
+        <div class="doc-sub">Cómo los datos personales influyeron en decisiones democráticas globales. Las redes sociales no son neutrales — cada acción digital tiene consecuencias colectivas.</div>
+        <div class="doc-badge">🎯 Discutir con tu tutor</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pane0 -->
+
+<!-- ══════════════════════════════════════
+     TAB 1 — CONCEPTOS
+══════════════════════════════════════ -->
+<div class="tab-pane" id="pane1">
+
+  <div class="section">
+    <div class="sec-label">Las 4 ideas clave</div>
+    <div class="ideas-grid">
+      <div class="idea-card">
+        <div class="idea-icon">🗳️</div>
+        <div class="idea-num">Idea 01</div>
+        <div class="idea-title">Programar es decidir</div>
+        <div class="idea-text">Escribir JavaScript es tomar decisiones responsables que afectan a otros.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">🔁</div>
+        <div class="idea-num">Idea 02</div>
+        <div class="idea-title">Funciones = procesos</div>
+        <div class="idea-text">Las funciones son criterios claros y repetibles que la comunidad puede confiar.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">🤝</div>
+        <div class="idea-num">Idea 03</div>
+        <div class="idea-title">Confianza digital</div>
+        <div class="idea-text">La confianza comunitaria se construye con procesos claros, no con buenas intenciones.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">🏛️</div>
+        <div class="idea-num">Idea 04</div>
+        <div class="idea-title">Organizar = democracia</div>
+        <div class="idea-text">Organizar procesos con código es un acto democrático y transparente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Conceptos JavaScript vistos</div>
+
+    <div class="highlight-box">
+      <div class="hl-title">Variables — let y const</div>
+      <div class="hl-text">
+        <strong style="color:#c084fc">let</strong> → puede cambiar su valor durante el programa (como un contador).<br>
+        <strong style="color:#34d399">const</strong> → es constante, no cambia (como una regla fija de la comunidad).<br>
+        <strong style="color:#fbbf24">console.log()</strong> → imprime el valor para verificarlo en la terminal.
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">Booleanos y Condicionales</div>
+      <div class="hl-text">
+        <strong style="color:#34d399">true / false</strong> → los dos únicos valores booleanos. Representan "sí" o "no".<br>
+        <strong style="color:#c084fc">if / else</strong> → ejecuta código diferente según si la condición es verdadera o falsa.<br>
+        <strong style="color:#60a5fa">&&</strong> → AND lógico: ambas condiciones deben ser true para avanzar.
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">Funciones</div>
+      <div class="hl-text">
+        Una función es una tarea guardada con nombre que puede reutilizarse. Tiene tres partes:<br><br>
+        <strong style="color:#c084fc">1. Definición</strong> — se escribe una vez con <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px">function nombreFuncion(parametros){}</code><br>
+        <strong style="color:#34d399">2. Parámetros</strong> — los datos de entrada que la función necesita para trabajar<br>
+        <strong style="color:#fbbf24">3. Invocación</strong> — se llama escribiendo <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px">nombreFuncion(valores)</code>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pane1 -->
+
+<!-- ══════════════════════════════════════
+     TAB 2 — CÓDIGO
+══════════════════════════════════════ -->
+<div class="tab-pane" id="pane2">
+
+  <div class="section">
+    <div class="sec-label">Variables y booleanos</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <span class="code-file">variables.js</span>
+      </div>
+      <pre><span class="cm">// Variables: contenedores de datos</span>
+<span class="kw">let</span>   nombreComunidad = <span class="str">"Programadores en Español"</span>;
+<span class="kw">const</span> REGLA_MINIMA   = <span class="str">"verificar antes de compartir"</span>;
+
+<span class="cm">// Booleanos: verdadero o falso</span>
+<span class="kw">let</span> informacionVerificada = <span class="bool-t">true</span>;
+<span class="kw">let</span> fuenteConfiable       = <span class="bool-f">false</span>;
+
+<span class="cm">// Condicional if/else</span>
+<span class="kw">if</span> (informacionVerificada) {
+  console.<span class="fn">log</span>(<span class="str">"✅ Puede compartirse"</span>);
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"⛔ Debe revisarse primero"</span>);
+}</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Función evaluar información</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <span class="code-file">evaluarInformacion.js</span>
+      </div>
+      <pre><span class="cm">// Función: proceso claro y repetible</span>
+<span class="kw">function</span> <span class="fn">evaluarInformacion</span>(<span class="param">tieneFuente</span>, <span class="param">estaVerificada</span>) {
+
+  <span class="kw">if</span> (<span class="param">tieneFuente</span> <span class="op">&&</span> <span class="param">estaVerificada</span>) {
+    <span class="ret">return</span> <span class="str">"✅ Puede compartirse con responsabilidad"</span>;
+  } <span class="kw">else</span> {
+    <span class="ret">return</span> <span class="str">"⚠️ Debe revisarse antes de compartirse"</span>;
+  }
+}
+
+<span class="cm">// Invocación — ambas condiciones true</span>
+console.<span class="fn">log</span>(<span class="fn">evaluarInformacion</span>(<span class="bool-t">true</span>, <span class="bool-t">true</span>));
+<span class="cm">// → ✅ Puede compartirse con responsabilidad</span>
+
+<span class="cm">// Invocación — una condición false</span>
+console.<span class="fn">log</span>(<span class="fn">evaluarInformacion</span>(<span class="bool-t">true</span>, <span class="bool-f">false</span>));
+<span class="cm">// → ⚠️ Debe revisarse antes de compartirse</span></pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Función evaluar propuesta comunitaria</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <span class="code-file">evaluarPropuesta.js</span>
+      </div>
+      <pre><span class="kw">function</span> <span class="fn">evaluarPropuestaComunitaria</span>(
+  <span class="param">tieneLenguajeClaro</span>,
+  <span class="param">pideSoloDatosNecesarios</span>
+) {
+  <span class="kw">if</span> (<span class="param">tieneLenguajeClaro</span> <span class="op">&&</span> <span class="param">pideSoloDatosNecesarios</span>) {
+    <span class="ret">return</span> <span class="str">"✅ Lista para compartir con la comunidad"</span>;
+  } <span class="kw">else</span> {
+    <span class="ret">return</span> <span class="str">"📝 Debe ajustarse antes de publicarse"</span>;
+  }
+}
+
+<span class="cm">// Propuesta bien preparada</span>
+console.<span class="fn">log</span>(<span class="fn">evaluarPropuestaComunitaria</span>(<span class="bool-t">true</span>, <span class="bool-t">true</span>));
+<span class="cm">// → ✅ Lista para compartir con la comunidad</span>
+
+<span class="cm">// Lenguaje no es claro aún</span>
+console.<span class="fn">log</span>(<span class="fn">evaluarPropuestaComunitaria</span>(<span class="bool-f">false</span>, <span class="bool-t">true</span>));
+<span class="cm">// → 📝 Debe ajustarse antes de publicarse</span></pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Función saludo comunitario</div>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">JavaScript</span>
+        <span class="code-file">saludar.js</span>
+      </div>
+      <pre><span class="cm">// Una función puede reutilizarse muchas veces</span>
+<span class="kw">function</span> <span class="fn">saludarALaComunidad</span>(<span class="param">nombreDeComunidad</span>) {
+  console.<span class="fn">log</span>(<span class="str">`¡Hola, ${</span><span class="param">nombreDeComunidad</span><span class="str">}!`</span>);
+  console.<span class="fn">log</span>(<span class="str">"Bienvenidos a la semana 3."</span>);
+  console.<span class="fn">log</span>(<span class="str">"Hoy aprendemos funciones 🚀"</span>);
+}
+
+<span class="cm">// Reutilizar sin reescribir</span>
+<span class="fn">saludarALaComunidad</span>(<span class="str">"Programadores en Español"</span>);
+<span class="fn">saludarALaComunidad</span>(<span class="str">"Program Paz Colombia"</span>);</pre>
+    </div>
+  </div>
+
+</div><!-- /pane2 -->
+
+<!-- ══════════════════════════════════════
+     TAB 3 — GIT
+══════════════════════════════════════ -->
+<div class="tab-pane" id="pane3">
+
+  <div class="section">
+    <div class="sec-label">Preparar el entorno</div>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">Terminal</span><span class="code-file">bash</span></div>
+      <pre><span class="cm"># 1. Clonar el repositorio</span>
+git clone [URL-del-repositorio]
+
+<span class="cm"># 2. Entrar a la carpeta</span>
+cd nombre-del-repositorio
+
+<span class="cm"># 3. Crear tu propia rama de trabajo</span>
+git checkout -b mi-nombre-semana3
+
+<span class="cm"># 4. Verificar en qué rama estás</span>
+git branch
+
+<span class="cm"># 5. Inicializar el proyecto Node</span>
+npm init -y
+<span class="cm"># → crea el archivo package.json</span></pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Registrar y publicar avances</div>
+    <div class="git-steps">
+      <div class="git-step">
+        <div class="git-dot" style="background:rgba(167,139,250,.15);color:#c084fc">01</div>
+        <div>
+          <div class="git-cmd">git status</div>
+          <div class="git-desc">Ver qué archivos cambiaron — la "radiografía" de tu trabajo actual</div>
+        </div>
+      </div>
+      <div class="git-step">
+        <div class="git-dot" style="background:rgba(96,165,250,.15);color:#60a5fa">02</div>
+        <div>
+          <div class="git-cmd">git add .</div>
+          <div class="git-desc">Preparar todos los cambios para guardar — "poner en la caja"</div>
+        </div>
+      </div>
+      <div class="git-step">
+        <div class="git-dot" style="background:rgba(52,211,153,.15);color:#34d399">03</div>
+        <div>
+          <div class="git-cmd">git commit -m "mensaje descriptivo"</div>
+          <div class="git-desc">Guardar los cambios con un mensaje claro — "sellar la caja con etiqueta"</div>
+        </div>
+      </div>
+      <div class="git-step">
+        <div class="git-dot" style="background:rgba(251,146,60,.15);color:#fb923c">04</div>
+        <div>
+          <div class="git-cmd">git push</div>
+          <div class="git-desc">Enviar al repositorio remoto en GitHub — <strong>esta es la evidencia del trabajo</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">¿Por qué importa Git?</div>
+    <div class="highlight-box">
+      <div class="hl-title">Trazabilidad = Confianza Democrática</div>
+      <div class="hl-text">
+        Cada <em>commit</em> es una huella digital que muestra <strong>qué</strong> se hizo, <strong>cuándo</strong> y <strong>cómo</strong>. Así como las funciones representan reglas claras para la comunidad, el historial de Git representa transparencia en el proceso de trabajo.<br><br>
+        🔒 <strong>Sin git push</strong> en tu rama personal → el trabajo <strong>no cuenta</strong> como evidencia.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pane3 -->
+
+<!-- ══════════════════════════════════════
+     TAB 4 — CIERRE
+══════════════════════════════════════ -->
+<div class="tab-pane" id="pane4">
+
+  <div class="section">
+    <div class="sec-label">Lista de verificación del día</div>
+    <div class="checklist">
+      <div class="check-header">✅ Criterios de trabajo válido</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">Ejecuté <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">npm init -y</code> y apareció el archivo <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">package.json</code></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">La función <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">evaluarInformacion</code> arroja resultados diferentes al cambiar los parámetros</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">La función <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">evaluarPropuestaComunitaria</code> valida correctamente ambos parámetros</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">Hice <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">git add .</code> → <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">git commit</code> → <code style="background:#1a1a2e;padding:1px 5px;border-radius:3px;font-size:11px">git push</code> en mi rama personal</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">Mi trabajo está visible en GitHub en mi rama personal (evidencia para calificación)</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">Vi el tráiler de <em>El Gran Hackeo</em> y tengo reflexiones para compartir con mi tutor</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Próximos pasos</div>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-icon">💻</div>
+        <div class="next-label">El grupo</div>
+        <div class="next-title">Practicar ejercicios</div>
+        <div class="next-text">Ejecutar los ejercicios de JavaScript de hoy usando la terminal web o Replit para afianzar el concepto de funciones.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-icon">🎬</div>
+        <div class="next-label">El grupo</div>
+        <div class="next-title">Discutir documental</div>
+        <div class="next-text">Compartir reflexiones sobre <em>El Gran Hackeo</em> con el tutor. Analizar el impacto de los datos en decisiones responsables.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Reflexión final</div>
+    <div class="highlight-box">
+      <div class="hl-title">Una función no solo ejecuta código</div>
+      <div class="hl-text">
+        Modela <strong>buenas decisiones</strong> y aplica valores importantes en el entorno digital y social. Así como una regla comunitaria define cómo se aprueban propuestas en un barrio, una función define cómo se evalúa información en el mundo digital.<br><br>
+        <strong style="color:#a78bfa">La democracia implica más que votar</strong> — implica tener criterio para contrastar y clasificar la información que consumimos a diario. La programación nos da herramientas para hacerlo de forma transparente y replicable.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pane4 -->
+
+</div><!-- /content -->
+</div><!-- /scrollable -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span class="footer-left">Program Paz · Ministerio de la Igualdad · Colombia</span>
+  <span class="footer-right">Semana 3 — Funciones &amp; Git</span>
+</div>
+
+</div><!-- /app -->
+
+<script>
+function goTab(i){
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.tab-pane').forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+function toggleCheck(item){
+  const box=item.querySelector('.check-box');
+  const txt=item.querySelector('.check-text');
+  const done=box.classList.toggle('done');
+  txt.classList.toggle('done',done);
+}
+</script>
+</body>
+</html>
